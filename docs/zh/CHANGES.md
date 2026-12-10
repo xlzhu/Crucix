@@ -1,6 +1,6 @@
 # 交付变更清单
 
-当前交付版本：tag `v2.0.0-zh.10` → 提交 `ebfda3b`
+当前交付版本：tag `v2.0.0-zh.12`（FRED 并发修复，见第 20 章）
 上游基线：`3db7068`（calesthio/Crucix）
 
 ## 版本链
@@ -18,6 +18,7 @@
 | **`v2.0.0-zh.9`** | **`8b989b5`** | **重连版本完整性、翻译配置入口校验、delta 指标注册表与零阈值语义**（含 §17.6 交付文档勘误，代码零改动） | **17** |
 | **`v2.0.0-zh.10`** | **`ebfda3b`** | **接入 AIHOT 中文 AI 资讯（方案 A：非注册式采集 + 独立面板 + 默认关闭，D12=甲）** | **18** |
 | **`v2.0.0-zh.11`** | **单个初始提交（GitHub 推送准备）** | **代码库整理：中文文档与 macOS 菜单应用纳入仓库、本地路径脱敏、上游 Fork 定位、历史压缩为单提交** | **19** |
+| **`v2.0.0-zh.12`** | **待提交** | **FRED 采集修复：移除已下架黄金序列、有界并发 + 独立 HTTP/1.1 连接池、显式错误检查；菜单栏优先选用 Node 22** | **20** |
 
 截至 `v2.0.0-zh.9`，相对上游累计 **73 个文件，+9751 / −733 行**；本轮（`zh.9`）9 个文件 +565 / −26 行（其中 3 个为新增测试文件），交付快照 141 个文件。
 `v2.0.0-zh.10`（AIHOT 接入）相对 `zh.9` 共 **26 个文件，+2395 / −13 行**（6 笔提交：A2 `0d28b21`、A3 `7c41db5`、A4 `6290c20`、A5 `d7231a8`、A6 `fc988fe`、验收修复与端到端测试 `ebfda3b`；新增 `lib/aihot/*` 与 `apis/utils/fetch-conditional.mjs` 共 7 个源码模块、10 个 `aihot-*.test.mjs`、1 处既有 `server-revision` 测试兼容适配、更新 `README.md`），相对上游 `3db7068` 累计 **91 个文件，+12143 / −743 行**，交付快照 **158 个文件**，测试由 384 增至 **458 项（457 通过 / 1 跳过 / 0 失败）**。
@@ -998,3 +999,34 @@ MemoryManager.addRun         : ["wti"]   (引擎拿到 {})
 
 - 暂存区 28 个变更条目，敏感文件检查通过；`package.json` JSON 合法。
 - 中文索引 22 条相对链接全部可解析，无断链。
+
+## 20. FRED 采集修复：有界并发与下架序列移除（2026-12-10）
+
+本轮修复 FRED 数据源在 sweep 中静默返回空数据的问题。起因为用户配置有效 `FRED_API_KEY` 后，仪表盘宏观模块仍无数据。
+
+### 20.1 根因
+
+- `apis/sources/fred.mjs` 用 `Promise.all` 一次性并发 20+ 个序列请求；`safeFetch` 对每个失败请求再自动重试一次，峰值约 42 个请求挤在同一条 HTTP/2 连接上，触发 `ERR_HTTP2_STREAM_ERROR`，全部请求失败。
+- `safeFetch` 失败时返回 `{ error, source }` 对象而非抛异常，原 `briefing()` 未检查该字段，将其当作"无观测值"处理，最终产出空的 `indicators`，且 `timing.FRED = ok`，无任何错误提示。
+- 独立单源调用因请求量小、连接独占而正常，故问题只在 29 源并发 sweep 中复现，排查时需注入请求探针捕获真实 HTTP 状态才定位。
+
+### 20.2 改动
+
+- 移除 `GOLDAMGBD228NLBM`（伦敦金定盘价）：FRED 已下架该序列，接口返回 HTTP 400 `series does not exist`；指标数由 21 降为 20，`README.md` 数据源表由"22 key indicators"更正为"20 key indicators"。
+- 新增 `mapWithConcurrency(items, limit, worker)` 有界并发助手，结果顺序与输入一致，`limit` 夹取到 `[1, items.length]`；默认 `MAX_CONCURRENCY = 4`（实测连续两轮 20/20 成功的安全值）。
+- `briefing(apiKey, deps)` 新增可注入的 `fetcher` 与 `concurrency` 参数（便于测试）；`getSeriesLatest` 显式识别 `safeFetch` 返回的 `error` 对象；`briefing` 将失败序列汇总到可选 `errors` 字段，不再静默吞错。
+- 无失败时不附加 `errors` 字段，保持既有下游契约（`inject.mjs` 仅消费 `indicators` / `signals`）。
+
+### 20.3 真正根因：Node 26 网络栈（诊断补充）
+
+- 首轮修复（有界并发）部署后仍失败，深挖发现决定性差异：`/opt/homebrew/bin/node` 为 **Node 26**，对 `api.stlouisfed.org` 的**单个请求即触发 `ERR_HTTP2_STREAM_ERROR`**；而 WorkBuddy 托管的 **Node 22** 同一请求返回 200 / 5 条观测。并发数不是主因，Node 26 的 HTTP/2 实现才是。
+- 排查过程中另发现菜单栏启动器与命令行残留两个 server 进程同时占用 3117 端口，导致多次"重启"新进程因端口冲突退出、测试一直连到旧的 Node 26 进程——这是多数复现 experiments 结果矛盾的来源。清理残留进程后结论才收敛。
+- 修复：`macos-menu/CrucixMenu.swift` 的 `NodeResolver` 改为**优先选用托管的 Node 22**（按主版本号排序，22 优先），系统 node 降为回退；菜单栏应用版本由 v1.1.5/build 7 递增到 **v1.1.6/build 8**，两处源码副本同步。
+- FRED 采集器改用 undici 独立 keep-alive Agent（HTTP/1.1 连接池）并显式声明 `undici` 依赖，作为对共享 HTTP/2 连接的额外隔离；有界并发与错误检查保留为防御性改进。
+- 同步 `package-lock.json`：根节点显式声明 `undici@^7.24.4`，并移除其仅作为可选传递依赖的标记，确保 `npm ci` 在干净环境中可重现安装。`package.json` 的 `engines.node` 原已为 `>=22`，满足 undici 7 的要求，无需调整。
+
+### 20.4 验证
+
+- 新增 `test/fred-concurrency.test.mjs` 8 项测试：并发上限、顺序保持、limit 夹取、默认并发值、黄金序列移除、错误对象记录、派生信号、无 Key 结构化错误；全部通过。
+- 全量 `npm test`：466 项，465 通过 / 1 跳过 / 0 失败（另有 2 项已知 flaky 首轮偶发，单独与全量复跑通过）。
+- 通过启动器端到端验证：服务端运行在 Node 22.23.4，`/api/data` 的 `fred` 数组非空，`indicators` = 20，`errors` 为空，数据源 28/29 成功（唯一失败为 GDELT 429，与本修复无关）；`/api/health` 200。

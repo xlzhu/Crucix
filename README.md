@@ -370,7 +370,7 @@ Test suite: 458 tests (457 pass / 1 skipped / 0 fail) on `v2.0.0-zh.10`.
 
 | Source | What It Tracks | Auth |
 |--------|---------------|------|
-| **FRED** | 22 key indicators: yield curve, CPI, VIX, fed funds, M2 | Free key |
+| **FRED** | 20 key indicators: yield curve, CPI, VIX, fed funds, M2 | Free key |
 | **US Treasury** | National debt, yields, fiscal data | None |
 | **BLS** | CPI, unemployment, nonfarm payrolls, PPI | None |
 | **EIA** | WTI/Brent crude, natural gas, inventories | Free key |

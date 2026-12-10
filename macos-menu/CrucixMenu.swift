@@ -33,19 +33,30 @@ enum Config {
 // 避免把菜单栏应用绑定到某个会随工具升级而变化的绝对路径。
 enum NodeResolver {
     static func resolve() -> String? {
-        var candidates: [String] = [
-            "/opt/homebrew/bin/node",
-            "/usr/local/bin/node",
-            "/usr/bin/node",
-        ]
-        // 追加 WorkBuddy 托管 node（按版本号排序，取最新）。
+        var candidates: [String] = []
+        // WorkBuddy 托管 node 优先。实测 Homebrew 的 Node 26 对 api.stlouisfed.org
+        // 的单请求即触发 ERR_HTTP2_STREAM_ERROR（FRED 采集全空），而托管的
+        // Node 22 返回 200；故先选托管版本，按 22.x 优先、其余降序排列。
         let wbRoot = NSHomeDirectory() + "/.workbuddy/binaries/node/versions"
         if let dirs = try? FileManager.default.contentsOfDirectory(atPath: wbRoot) {
-            let sorted = dirs.sorted(by: >)
+            let byMajor = { (d: String) -> Int in
+                let n = d.split(separator: ".").first.flatMap { Int($0) } ?? 0
+                return n == 22 ? 100 : n // Node 22 为本机验证可用的稳定版本
+            }
+            let sorted = dirs.sorted { a, b in
+                let pa = byMajor(a), pb = byMajor(b)
+                return pa == pb ? a > b : pa > pb
+            }
             for d in sorted {
                 candidates.append("\(wbRoot)/\(d)/bin/node")
             }
         }
+        // 托管 node 不可用时退回系统 node。
+        candidates.append(contentsOf: [
+            "/opt/homebrew/bin/node",
+            "/usr/local/bin/node",
+            "/usr/bin/node",
+        ])
         // 最后用 PATH 中的 node。
         if let which = runWhichNode() { candidates.append(which) }
 

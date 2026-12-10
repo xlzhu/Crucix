@@ -43,7 +43,7 @@ mkdir -p "$APP/Contents/MacOS" "$APP/Contents/Resources"
 swiftc -O -target arm64-apple-macosx13.0 "$SRC" -o "$APP/Contents/MacOS/CrucixMenu"
 cp "$ICNS" "$APP/Contents/Resources/CrucixMenu.icns"
 
-echo "[3/5] 写入真实应用 Info.plist（v1.1.5 / build 7）"
+echo "[3/5] 写入真实应用 Info.plist（v1.1.6 / build 8）"
 cat > "$APP/Contents/Info.plist" <<'PLIST'
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
@@ -56,8 +56,8 @@ cat > "$APP/Contents/Info.plist" <<'PLIST'
     <key>CFBundleName</key><string>CrucixMenu</string>
     <key>CFBundleDisplayName</key><string>Crucix 菜单栏</string>
     <key>CFBundlePackageType</key><string>APPL</string>
-    <key>CFBundleShortVersionString</key><string>1.1.5</string>
-    <key>CFBundleVersion</key><string>7</string>
+    <key>CFBundleShortVersionString</key><string>1.1.6</string>
+    <key>CFBundleVersion</key><string>8</string>
     <key>LSMinimumSystemVersion</key><string>13.0</string>
     <key>LSUIElement</key><true/>
     <key>NSHighResolutionCapable</key><true/>
@@ -88,8 +88,8 @@ cat > "$LAUNCHER/Contents/Info.plist" <<'PLIST'
     <key>CFBundleName</key><string>Crucix 菜单栏</string>
     <key>CFBundleDisplayName</key><string>Crucix 菜单栏</string>
     <key>CFBundlePackageType</key><string>APPL</string>
-    <key>CFBundleShortVersionString</key><string>1.1.5</string>
-    <key>CFBundleVersion</key><string>7</string>
+    <key>CFBundleShortVersionString</key><string>1.1.6</string>
+    <key>CFBundleVersion</key><string>8</string>
     <key>LSMinimumSystemVersion</key><string>13.0</string>
     <key>NSHighResolutionCapable</key><true/>
 </dict>
