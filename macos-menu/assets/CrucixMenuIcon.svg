@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0B1220"/>
+      <stop offset="0.55" stop-color="#12233B"/>
+      <stop offset="1" stop-color="#0E1A2E"/>
+    </linearGradient>
+    <linearGradient id="bar" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#F8FAFC"/>
+      <stop offset="1" stop-color="#CBD5E1"/>
+    </linearGradient>
+    <filter id="soft" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="10"/>
+    </filter>
+  </defs>
+
+  <!-- 底板：深色圆角方块，保证小尺寸下仍有清晰轮廓 -->
+  <rect x="32" y="32" width="960" height="960" rx="208" fill="url(#bg)"/>
+  <rect x="44" y="44" width="936" height="936" rx="200" fill="none" stroke="#38BDF8" stroke-opacity="0.72" stroke-width="12"/>
+
+  <!-- 顶部菜单栏意象：一条亮线与一个状态灯 -->
+  <rect x="250" y="228" width="470" height="44" rx="22" fill="#38BDF8" fill-opacity="0.90"/>
+  <circle cx="758" cy="250" r="30" fill="#34D399"/>
+  <circle cx="758" cy="250" r="46" fill="#34D399" fill-opacity="0.28" filter="url(#soft)"/>
+
+  <!-- 三台 rack/数据源：横向条 + 状态灯 + 插槽线 -->
+  <g>
+    <rect x="244" y="352" width="536" height="124" rx="30" fill="url(#bar)"/>
+    <circle cx="296" cy="414" r="22" fill="#34D399"/>
+    <rect x="352" y="404" width="380" height="20" rx="10" fill="#0F172A" fill-opacity="0.34"/>
+
+    <rect x="244" y="514" width="536" height="124" rx="30" fill="url(#bar)"/>
+    <circle cx="296" cy="576" r="22" fill="#FBBF24"/>
+    <rect x="352" y="566" width="380" height="20" rx="10" fill="#0F172A" fill-opacity="0.34"/>
+
+    <rect x="244" y="676" width="536" height="124" rx="30" fill="url(#bar)"/>
+    <circle cx="296" cy="738" r="22" fill="#34D399"/>
+    <rect x="352" y="728" width="380" height="20" rx="10" fill="#0F172A" fill-opacity="0.34"/>
+  </g>
+</svg>

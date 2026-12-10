@@ -1,0 +1,22 @@
+services:
+  crucix:
+    build: .
+    ports:
+      # Publish on the host loopback by default. The dashboard has no authentication
+      # and streams every collected source over SSE, so `3117:3117` would hand the
+      # whole feed to anything that can reach the host — whether that is reachable
+      # is left to the host firewall, which is not a security boundary we control.
+      # For LAN access opt in explicitly:
+      #   BIND_ADDR=0.0.0.0 docker compose up
+      - "${BIND_ADDR:-127.0.0.1}:${PORT:-3117}:${PORT:-3117}"
+    env_file:
+      - .env
+    environment:
+      # Inside a container 127.0.0.1 is the container's own loopback, so a server bound
+      # there is unreachable through the published port — the browser gets
+      # ERR_EMPTY_RESPONSE because nothing listens on the bridge address. Bind every
+      # interface *inside* the container; the host side above decides who can reach it.
+      HOST: 0.0.0.0
+    volumes:
+      - ./runs:/app/runs
+    restart: unless-stopped

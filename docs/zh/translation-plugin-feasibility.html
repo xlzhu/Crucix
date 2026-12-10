@@ -1,0 +1,1395 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-oink-preset="paper">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>腾讯 Hy 翻译浏览器插件可行性评估</title>
+<meta name="theme-color" content="#f7f6f3">
+<!-- <<< OINK THEME:HEAD >>> -->
+<!-- 预置模式：在首次绘制前落定，避免亮/暗闪烁 -->
+<script>
+(function(){try{var m=localStorage.getItem('oink-mode');if(!m){m=window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}var r=document.documentElement;r.setAttribute('data-oink-mode',m);r.style.colorScheme=m;}catch(e){}})();
+</script>
+<style id="oink-theme">
+/* ============================================================================
+   Oink Theme for HTML  ·  v1.0
+   三套预设 × 亮/暗两模式，纯 CSS 变量驱动，无外部依赖。
+   用法：在 html 元素上设 data-oink-preset（paper/slate/ink）与
+         data-oink-mode（light/dark），在 body 上加 class="oink"
+   预设：paper（默认，纸感）/ slate（石板冷调）/ ink（黑白墨线）
+   由 Oink Hugo 主题（github.com/pgsty/oink, Apache-2.0）的设计令牌迁移而来。
+   ========================================================================== */
+
+/* ---------- 0. 字体 ---------- */
+/* 默认只用本机字体栈；需要单文件离线时用 scripts/oink.py --fonts 内嵌 Plex */
+/* __OINK_FONTS__ */
+
+/* ---------- 1. 设计令牌 · 亮色 ---------- */
+
+/* Paper · light —— 默认预设：暖纸底、墨色字、铜色强调 */
+:root,
+:root[data-oink-preset="paper"] {
+  color-scheme: light;
+
+  --oink-canvas: #f7f6f3;
+  --oink-ink: #21201c;
+  --oink-emphasis: #1a1916;
+  --oink-secondary: #56534c;
+  --oink-tertiary: #6b665d;
+  --oink-secondary-bg: #efede8;
+  --oink-tertiary-bg: #fbfaf8;
+  --oink-elev: #ffffff;
+  --oink-border: rgba(33, 32, 28, 0.12);
+  --oink-hairline: rgba(33, 32, 28, 0.11);
+  --oink-line-strong: rgba(33, 32, 28, 0.22);
+  --oink-rule-soft: rgba(33, 32, 28, 0.07);
+  --oink-link: #2b5f8c;
+  --oink-link-hover: #1d68a5;
+  --oink-code: #2b2925;
+  --oink-code-bg: rgba(33, 32, 28, 0.06);
+  --oink-code-strong: #1a1916;
+  --oink-code-header: #f3f1ec;
+  --oink-pre-bg: #ffffff;
+  --oink-code-selected: rgba(156, 85, 48, 0.12);
+  --oink-copper: #9c5530;
+  --oink-copper-dim: rgba(156, 85, 48, 0.5);
+  --oink-select: rgba(156, 85, 48, 0.18);
+  --oink-shadow-sm: 0 2px 10px rgba(33, 32, 28, 0.07);
+  --oink-shadow-md: 0 14px 38px rgba(33, 32, 28, 0.13);
+  --oink-mark-bg: rgba(156, 85, 48, 0.16);
+  --oink-scroll-thumb: rgba(33, 32, 28, 0.18);
+  --oink-scroll-hover: rgba(33, 32, 28, 0.3);
+  --oink-hover: rgba(33, 32, 28, 0.05);
+}
+
+/* Slate · light —— 冷调石板：蓝灰底、深墨字、琥珀强调 */
+:root[data-oink-preset="slate"] {
+  color-scheme: light;
+
+  --oink-canvas: #f1f4f8;
+  --oink-ink: #16222e;
+  --oink-emphasis: #0d161f;
+  --oink-secondary: #3d4e61;
+  --oink-tertiary: #586b80;
+  --oink-secondary-bg: #e9eef4;
+  --oink-tertiary-bg: #f6f9fc;
+  --oink-elev: #ffffff;
+  --oink-border: rgba(48, 74, 105, 0.14);
+  --oink-hairline: rgba(48, 74, 105, 0.12);
+  --oink-line-strong: rgba(48, 74, 105, 0.3);
+  --oink-rule-soft: rgba(48, 74, 105, 0.08);
+  --oink-link: #245f94;
+  --oink-link-hover: #1d6fc4;
+  --oink-code: #b02a37;
+  --oink-code-bg: rgba(22, 34, 46, 0.035);
+  --oink-code-strong: #8c1d2c;
+  --oink-code-header: #f6f9fc;
+  --oink-pre-bg: #ffffff;
+  --oink-code-selected: rgba(180, 118, 46, 0.12);
+  --oink-copper: #b4762e;
+  --oink-copper-dim: rgba(180, 118, 46, 0.6);
+  --oink-select: rgba(180, 118, 46, 0.18);
+  --oink-shadow-sm: 0 2px 10px rgba(23, 42, 66, 0.08);
+  --oink-shadow-md: 0 12px 34px rgba(23, 42, 66, 0.12);
+  --oink-mark-bg: rgba(180, 118, 46, 0.16);
+  --oink-scroll-thumb: rgba(22, 34, 46, 0.18);
+  --oink-scroll-hover: rgba(22, 34, 46, 0.3);
+  --oink-hover: rgba(22, 34, 46, 0.05);
+}
+
+/* Ink · light —— 纯黑白 + 正红，直角无阴影 */
+:root[data-oink-preset="ink"] {
+  color-scheme: light;
+
+  --oink-canvas: #ffffff;
+  --oink-ink: #141414;
+  --oink-emphasis: #000000;
+  --oink-secondary: #474747;
+  --oink-tertiary: #636363;
+  --oink-secondary-bg: #f4f4f4;
+  --oink-tertiary-bg: #ffffff;
+  --oink-elev: #ffffff;
+  --oink-border: rgba(20, 20, 20, 0.24);
+  --oink-hairline: rgba(20, 20, 20, 0.24);
+  --oink-line-strong: rgba(20, 20, 20, 0.55);
+  --oink-rule-soft: rgba(20, 20, 20, 0.12);
+  --oink-link: #141414;
+  --oink-link-hover: #c8102e;
+  --oink-code: #141414;
+  --oink-code-bg: rgba(20, 20, 20, 0.05);
+  --oink-code-strong: #000000;
+  --oink-code-header: #f4f4f4;
+  --oink-pre-bg: #fafafa;
+  --oink-code-selected: rgba(200, 16, 46, 0.12);
+  --oink-copper: #c8102e;
+  --oink-copper-dim: rgba(200, 16, 46, 0.5);
+  --oink-select: rgba(200, 16, 46, 0.16);
+  --oink-shadow-sm: none;
+  --oink-shadow-md: none;
+  --oink-mark-bg: rgba(200, 16, 46, 0.14);
+  --oink-scroll-thumb: rgba(20, 20, 20, 0.2);
+  --oink-scroll-hover: rgba(20, 20, 20, 0.34);
+  --oink-hover: rgba(20, 20, 20, 0.05);
+}
+
+/* ---------- 2. 设计令牌 · 暗色 ---------- */
+
+/* Paper · dark */
+:root[data-oink-mode="dark"]:not([data-oink-preset]),
+:root[data-oink-mode="dark"][data-oink-preset="paper"] {
+  color-scheme: dark;
+
+  --oink-canvas: #161513;
+  --oink-ink: #ece9e3;
+  --oink-emphasis: #f6f4ef;
+  --oink-secondary: #b6b1a7;
+  --oink-tertiary: #958f84;
+  --oink-secondary-bg: #1f1e1a;
+  --oink-tertiary-bg: #262420;
+  --oink-elev: #1f1e1a;
+  --oink-border: rgba(236, 233, 227, 0.13);
+  --oink-hairline: rgba(236, 233, 227, 0.13);
+  --oink-line-strong: rgba(236, 233, 227, 0.26);
+  --oink-rule-soft: rgba(236, 233, 227, 0.08);
+  --oink-link: #7db5e6;
+  --oink-link-hover: #a3cdf3;
+  --oink-code: #e6e1d8;
+  --oink-code-bg: rgba(236, 233, 227, 0.08);
+  --oink-code-strong: #f6f4ef;
+  --oink-code-header: #1f1e1a;
+  --oink-pre-bg: #121110;
+  --oink-code-selected: rgba(217, 154, 108, 0.18);
+  --oink-copper: #d99a6c;
+  --oink-copper-dim: rgba(217, 154, 108, 0.5);
+  --oink-select: rgba(217, 154, 108, 0.26);
+  --oink-shadow-sm: 0 4px 18px rgba(0, 0, 0, 0.35);
+  --oink-shadow-md: 0 14px 44px rgba(0, 0, 0, 0.5);
+  --oink-mark-bg: rgba(217, 154, 108, 0.24);
+  --oink-scroll-thumb: rgba(236, 233, 227, 0.18);
+  --oink-scroll-hover: rgba(236, 233, 227, 0.3);
+  --oink-hover: rgba(236, 233, 227, 0.06);
+}
+
+/* Slate · dark */
+:root[data-oink-mode="dark"][data-oink-preset="slate"] {
+  color-scheme: dark;
+
+  --oink-canvas: #0b1119;
+  --oink-ink: #e8eef6;
+  --oink-emphasis: #f4f8fc;
+  --oink-secondary: #b6c2d2;
+  --oink-tertiary: #7f8da1;
+  --oink-secondary-bg: #121c29;
+  --oink-tertiary-bg: #182435;
+  --oink-elev: #121c29;
+  --oink-border: rgba(148, 176, 210, 0.16);
+  --oink-hairline: rgba(148, 176, 210, 0.16);
+  --oink-line-strong: rgba(148, 176, 210, 0.32);
+  --oink-rule-soft: rgba(148, 176, 210, 0.1);
+  --oink-link: #5da2dd;
+  --oink-link-hover: #7fb8e8;
+  --oink-code: #f0899a;
+  --oink-code-bg: rgba(232, 238, 246, 0.06);
+  --oink-code-strong: #fb7185;
+  --oink-code-header: #121c29;
+  --oink-pre-bg: #0a0f16;
+  --oink-code-selected: rgba(224, 163, 92, 0.18);
+  --oink-copper: #e0a35c;
+  --oink-copper-dim: rgba(224, 163, 92, 0.55);
+  --oink-select: rgba(224, 163, 92, 0.26);
+  --oink-shadow-sm: 0 4px 18px rgba(2, 8, 18, 0.35);
+  --oink-shadow-md: 0 14px 44px rgba(2, 8, 18, 0.45);
+  --oink-mark-bg: rgba(224, 163, 92, 0.24);
+  --oink-scroll-thumb: rgba(232, 238, 246, 0.18);
+  --oink-scroll-hover: rgba(232, 238, 246, 0.3);
+  --oink-hover: rgba(232, 238, 246, 0.06);
+}
+
+/* Ink · dark */
+:root[data-oink-mode="dark"][data-oink-preset="ink"] {
+  color-scheme: dark;
+
+  --oink-canvas: #0b0b0b;
+  --oink-ink: #ededed;
+  --oink-emphasis: #ffffff;
+  --oink-secondary: #b5b5b5;
+  --oink-tertiary: #8f8f8f;
+  --oink-secondary-bg: #161616;
+  --oink-tertiary-bg: #161616;
+  --oink-elev: #161616;
+  --oink-border: rgba(237, 237, 237, 0.24);
+  --oink-hairline: rgba(237, 237, 237, 0.24);
+  --oink-line-strong: rgba(237, 237, 237, 0.5);
+  --oink-rule-soft: rgba(237, 237, 237, 0.12);
+  --oink-link: #ededed;
+  --oink-link-hover: #ff5c4d;
+  --oink-code: #ededed;
+  --oink-code-bg: rgba(237, 237, 237, 0.06);
+  --oink-code-strong: #ffffff;
+  --oink-code-header: #161616;
+  --oink-pre-bg: #111111;
+  --oink-code-selected: rgba(255, 92, 77, 0.18);
+  --oink-copper: #ff5c4d;
+  --oink-copper-dim: rgba(255, 92, 77, 0.5);
+  --oink-select: rgba(255, 92, 77, 0.2);
+  --oink-shadow-sm: none;
+  --oink-shadow-md: none;
+  --oink-mark-bg: rgba(255, 92, 77, 0.2);
+  --oink-scroll-thumb: rgba(237, 237, 237, 0.2);
+  --oink-scroll-hover: rgba(237, 237, 237, 0.34);
+  --oink-hover: rgba(237, 237, 237, 0.06);
+}
+
+/* ---------- 3. 语法高亮令牌（GitHub light / dark） ---------- */
+
+:root {
+  --oink-syn-keyword: #cf222e;
+  --oink-syn-string: #0a3069;
+  --oink-syn-number: #0550ae;
+  --oink-syn-fn: #6639ba;
+  --oink-syn-var: #953800;
+  --oink-syn-comment: #57606a;
+  --oink-syn-tag: #0550ae;
+  --oink-syn-type: #953800;
+  --oink-ok: #1a7f37;
+  --oink-danger: #cf222e;
+  /* 字体角色（三套预设一致，故只在此定义一次） */
+  --oink-sans: 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, 'PingFang SC',
+    'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', 'Noto Sans SC',
+    'Segoe UI', sans-serif;
+  --oink-mono: 'IBM Plex Mono', SFMono-Regular, Menlo, Consolas, 'Sarasa Mono SC',
+    'Noto Sans Mono CJK SC', 'PingFang SC', monospace;
+
+  --oink-radius: 12px;
+  --oink-radius-sm: 4px;
+  /* 派生：暗色下 elev 与 secondary-bg 常常同值，表头带需抬到 tertiary-bg */
+  --oink-table-head-bg: var(--oink-secondary-bg);
+  --oink-table-bg: var(--oink-elev);
+  --oink-max-width: 820px;
+  --oink-max-width-wide: 1120px;
+}
+
+:root[data-oink-mode="dark"] {
+  --oink-syn-keyword: #ff7b72;
+  --oink-syn-string: #a5d6ff;
+  --oink-syn-number: #79c0ff;
+  --oink-syn-fn: #d2a8ff;
+  --oink-syn-var: #ffa657;
+  --oink-syn-comment: #8b949e;
+  --oink-syn-tag: #7ee787;
+  --oink-syn-type: #ffa657;
+  --oink-ok: #3fb950;
+  --oink-danger: #ff7b72;
+  --oink-table-head-bg: var(--oink-tertiary-bg);
+}
+
+/* Ink 直角、零阴影：只改令牌，几何规则随之收敛 */
+:root[data-oink-preset="ink"] {
+  --oink-radius: 0px;
+  --oink-radius-sm: 0px;
+}
+
+/* ---------- 4. 基础排版（作用于 body.oink） ---------- */
+
+html:has(> body.oink) {
+  background-color: var(--oink-canvas);
+}
+
+body.oink {
+  margin: 0;
+  padding: 0;
+  font-family: var(--oink-sans);
+  font-size: 16px;
+  line-height: 1.75;
+  color: var(--oink-ink);
+  background-color: var(--oink-canvas);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  transition: background-color 0.18s ease, color 0.18s ease;
+}
+
+body.oink ::selection {
+  color: var(--oink-ink);
+  background-color: var(--oink-select);
+}
+
+.oink-wrap {
+  max-width: var(--oink-max-width);
+  padding: 64px 32px 140px;
+  margin: 0 auto;
+}
+
+.oink-wrap--wide {
+  max-width: var(--oink-max-width-wide);
+}
+
+@media only screen and (max-width: 720px) {
+  .oink-wrap {
+    padding: 36px 20px 96px;
+  }
+}
+
+.oink :is(h1, h2, h3, h4, h5, h6) {
+  position: relative;
+  margin: 0;
+  font-family: var(--oink-sans);
+  font-weight: 600;
+  line-height: 1.25;
+  color: var(--oink-emphasis);
+  letter-spacing: -0.006em;
+  scroll-margin-top: 2rem;
+}
+
+.oink h1 {
+  margin: 2.2em 0 0.9em;
+  font-size: 2.25rem;
+  line-height: 1.15;
+  letter-spacing: -0.012em;
+}
+
+.oink h2 {
+  margin: 3rem 0 1rem;
+  font-size: 1.5rem;
+  line-height: 1.3;
+}
+
+.oink h3 {
+  margin: 2.25rem 0 0.75rem;
+  font-size: 1.25rem;
+}
+
+.oink h4 {
+  margin: 1.75rem 0 0.5rem;
+  font-size: 1.0625rem;
+}
+
+.oink h5,
+.oink h6 {
+  margin: 1.5rem 0 0.5rem;
+  font-size: 1rem;
+}
+
+.oink h6 {
+  color: var(--oink-tertiary);
+}
+
+/* Paper / Slate 的签名排版：h2 尾部牵引一条到版心右缘的发丝线 */
+@supports (overflow-x: clip) {
+  .oink h2 {
+    overflow-x: clip;
+  }
+
+  .oink h2::after {
+    display: inline-block;
+    width: 100%;
+    margin-inline: 0.85rem calc(-100% - 0.85rem);
+    content: '';
+    vertical-align: 0.3em;
+    border-top: 1px solid var(--oink-hairline);
+  }
+}
+
+.oink-wrap > :is(h1, h2, h3, h4, h5, h6):first-child {
+  margin-top: 0;
+}
+
+.oink h1 code,
+.oink h2 code,
+.oink h3 code,
+.oink h4 code {
+  font-size: inherit;
+  letter-spacing: 0;
+}
+
+.oink p {
+  margin: 0 0 1rem;
+}
+
+.oink a {
+  font-weight: 500;
+  color: var(--oink-link);
+  text-decoration: none;
+  transition: color 0.12s ease;
+}
+
+.oink a:hover {
+  color: var(--oink-link-hover);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.18em;
+}
+
+.oink a:focus-visible,
+.oink button:focus-visible,
+.oink [tabindex]:focus-visible {
+  outline: 2px solid var(--oink-copper);
+  outline-offset: 2px;
+}
+
+.oink strong,
+.oink b {
+  font-weight: 700;
+  color: var(--oink-emphasis);
+}
+
+.oink del {
+  color: var(--oink-tertiary);
+}
+
+.oink small {
+  font-size: 0.875em;
+  color: var(--oink-secondary);
+}
+
+.oink mark {
+  padding: 0.08em 0.24em;
+  color: var(--oink-emphasis);
+  background-color: var(--oink-mark-bg);
+  border-radius: 3px;
+}
+
+.oink kbd {
+  display: inline-block;
+  padding: 0.1em 0.42em;
+  font-family: var(--oink-mono);
+  font-size: 0.8125em;
+  line-height: 1.4;
+  color: var(--oink-secondary);
+  vertical-align: 0.08em;
+  background-color: var(--oink-elev);
+  border: 1px solid var(--oink-border);
+  border-bottom-width: 2px;
+  border-radius: var(--oink-radius-sm);
+}
+
+.oink ul,
+.oink ol {
+  padding-left: 1.5rem;
+  margin: 0.75rem 0 1rem;
+}
+
+.oink li {
+  margin: 0.25rem 0;
+}
+
+.oink li::marker {
+  color: var(--oink-tertiary);
+}
+
+.oink li > ul,
+.oink li > ol {
+  margin: 0.2rem 0;
+}
+
+.oink hr {
+  height: 0;
+  padding: 0;
+  margin: 3rem auto;
+  background: none;
+  border: 0;
+  border-top: 1px solid var(--oink-hairline);
+}
+
+.oink input[type='checkbox'] {
+  width: 0.95em;
+  height: 0.95em;
+  margin-right: 0.4em;
+  vertical-align: -0.08em;
+  accent-color: var(--oink-copper);
+}
+
+/* 引用块：一条竖线，无底色、无引号装饰 */
+.oink blockquote {
+  padding: 0.1rem 0 0.1rem 1rem;
+  margin: 1.5rem 0;
+  font-style: normal;
+  color: var(--oink-secondary);
+  border-left: 2px solid var(--oink-line-strong);
+}
+
+.oink blockquote > :last-child {
+  margin-bottom: 0;
+}
+
+.oink blockquote blockquote {
+  border-left-color: var(--oink-hairline);
+}
+
+/* 表格：横向分隔 + 可选外框，无斑马纹 */
+.oink table {
+  width: 100%;
+  margin: 1.6rem 0;
+  font-size: 0.9375rem;
+  line-height: 1.6;
+  border-collapse: collapse;
+}
+
+.oink th,
+.oink td {
+  padding: 0.55rem 0.85rem;
+  text-align: left;
+  vertical-align: top;
+  overflow-wrap: anywhere;
+  border-bottom: 1px solid var(--oink-border);
+}
+
+.oink thead th {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  color: var(--oink-emphasis);
+  background-color: var(--oink-table-head-bg);
+  border-top: 1px solid var(--oink-border);
+  border-bottom: 1px solid var(--oink-border);
+}
+
+.oink tbody tr:last-child > :is(td, th) {
+  border-bottom: 0;
+}
+
+/* 给表格包一层，得到外框、圆角与横向滚动 */
+.oink-table {
+  margin: 1.6rem 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+  background-color: var(--oink-table-bg);
+  border: 1px solid var(--oink-border);
+  border-radius: var(--oink-radius);
+}
+
+.oink-table > table {
+  margin: 0;
+  border: 0;
+}
+
+.oink-table > table > thead > tr > th {
+  border-top: 0;
+}
+
+.oink-table > table > tbody > tr > td,
+.oink-table > table > tbody > tr > th {
+  border-right: 1px solid var(--oink-border);
+}
+
+.oink-table > table tr > :last-child {
+  border-right: 0;
+}
+
+/* 行内代码与代码块 */
+.oink code,
+.oink pre,
+.oink samp {
+  font-family: var(--oink-mono);
+}
+
+.oink :not(pre) > code {
+  padding: 0.06em 0.34em;
+  font-size: 0.875em;
+  font-weight: 600;
+  color: var(--oink-code);
+  background-color: var(--oink-code-bg);
+  border-radius: var(--oink-radius-sm);
+}
+
+.oink :is(strong, b) code {
+  color: var(--oink-code-strong);
+}
+
+.oink pre {
+  padding: 1rem 1.15rem;
+  margin: 1.5rem 0;
+  overflow: auto;
+  font-size: 0.875rem;
+  line-height: 1.65;
+  color: var(--oink-ink);
+  background-color: var(--oink-pre-bg);
+  border: 1px solid var(--oink-border);
+  border-radius: var(--oink-radius);
+  box-shadow: var(--oink-shadow-sm);
+}
+
+.oink pre code {
+  padding: 0;
+  font-size: inherit;
+  font-weight: 400;
+  color: inherit;
+  background: none;
+  border-radius: 0;
+}
+
+.oink figure {
+  margin: 1.75rem 0;
+}
+
+.oink img {
+  max-width: 100%;
+  height: auto;
+  border-radius: calc(var(--oink-radius) - 2px);
+}
+
+.oink figcaption {
+  margin-top: 0.6rem;
+  font-size: 0.875rem;
+  color: var(--oink-tertiary);
+  text-align: center;
+}
+
+/* 提示块：3px 左线 + 5% 淡洗 */
+.oink-callout {
+  padding: 0.9rem 1.1rem;
+  margin: 1.5rem 0;
+  background-color: var(--oink-secondary-bg);
+  background-color: color-mix(in oklab, var(--oink-link) 8%, var(--oink-canvas));
+  border-left: 3px solid var(--oink-link);
+  border-radius: 0 var(--oink-radius-sm) var(--oink-radius-sm) 0;
+}
+
+.oink-callout > :first-child {
+  margin-top: 0;
+}
+
+.oink-callout > :last-child {
+  margin-bottom: 0;
+}
+
+.oink-callout--warn {
+  background-color: color-mix(in oklab, var(--oink-copper) 10%, var(--oink-canvas));
+  border-left-color: var(--oink-copper);
+}
+
+.oink-callout--ok {
+  background-color: color-mix(in oklab, var(--oink-ok) 9%, var(--oink-canvas));
+  border-left-color: var(--oink-ok);
+}
+
+.oink-callout--danger {
+  background-color: color-mix(in oklab, var(--oink-danger) 8%, var(--oink-canvas));
+  border-left-color: var(--oink-danger);
+}
+
+.oink-callout__title {
+  margin: 0 0 0.35rem;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--oink-emphasis);
+}
+
+/* 元信息、标签 */
+.oink-meta {
+  font-size: 0.875rem;
+  color: var(--oink-tertiary);
+}
+
+.oink-tag {
+  display: inline-block;
+  padding: 0.12em 0.5em;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: var(--oink-secondary);
+  background-color: var(--oink-secondary-bg);
+  border: 1px solid var(--oink-border);
+  border-radius: 999px;
+}
+
+/* Ink：标题上横线取代尾部发丝线，表头与 h4 转大写 */
+:root[data-oink-preset="ink"] .oink h2 {
+  padding-top: 0.8rem;
+  border-top: 2px solid var(--oink-emphasis);
+  overflow: visible;
+}
+
+:root[data-oink-preset="ink"] .oink h2::after {
+  display: none;
+  content: none;
+  border: 0;
+}
+
+:root[data-oink-preset="ink"] .oink-wrap > h2:first-child,
+:root[data-oink-preset="ink"] .oink > h2:first-child {
+  padding-top: 0;
+  border-top: 0;
+}
+
+:root[data-oink-preset="ink"] .oink :is(h1, h2, h3) {
+  font-weight: 700;
+  letter-spacing: -0.025em;
+}
+
+:root[data-oink-preset="ink"] .oink h4,
+:root[data-oink-preset="ink"] .oink thead th {
+  font-weight: 700;
+  letter-spacing: 0.055em;
+  text-transform: uppercase;
+}
+
+:root[data-oink-preset="ink"] .oink a {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.18em;
+}
+
+:root[data-oink-preset="ink"] .oink-table {
+  background-color: transparent;
+}
+
+:root[data-oink-preset="ink"] .oink li::marker {
+  color: var(--oink-ink);
+}
+
+:root[data-oink-preset="ink"] body.oink {
+  font-variant-numeric: tabular-nums;
+}
+
+/* 语法高亮：同时给 highlight.js / Prism 的常用类名兜底 */
+.oink .hljs-keyword,
+.oink .hljs-selector-tag,
+.oink .hljs-literal,
+.oink .token.keyword {
+  color: var(--oink-syn-keyword);
+}
+
+.oink .hljs-string,
+.oink .hljs-doctag,
+.oink .hljs-regexp,
+.oink .token.string {
+  color: var(--oink-syn-string);
+}
+
+.oink .hljs-number,
+.oink .hljs-symbol,
+.oink .hljs-bullet,
+.oink .token.number {
+  color: var(--oink-syn-number);
+}
+
+.oink .hljs-title,
+.oink .hljs-section,
+.oink .token.function {
+  color: var(--oink-syn-fn);
+}
+
+.oink .hljs-variable,
+.oink .hljs-template-variable,
+.oink .hljs-attr,
+.oink .token.variable {
+  color: var(--oink-syn-var);
+}
+
+.oink .hljs-comment,
+.oink .hljs-quote,
+.oink .token.comment {
+  font-style: italic;
+  color: var(--oink-syn-comment);
+}
+
+.oink .hljs-tag,
+.oink .hljs-name,
+.oink .hljs-selector-id,
+.oink .hljs-selector-class,
+.oink .token.tag {
+  color: var(--oink-syn-tag);
+}
+
+.oink .hljs-type,
+.oink .hljs-built_in,
+.oink .token.class-name {
+  color: var(--oink-syn-type);
+}
+
+/* ---------- 5. 亮/暗图标开关 ---------- */
+
+.oink-toggle {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  z-index: 2147483000;
+  display: inline-grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  width: 60px;
+  height: 32px;
+  padding: 0;
+  cursor: pointer;
+  color: var(--oink-tertiary);
+  background-color: var(--oink-elev);
+  border: 1px solid var(--oink-border);
+  border-radius: 999px;
+  box-shadow: var(--oink-shadow-sm);
+  transition: border-color 0.15s ease, color 0.15s ease, background-color 0.18s ease;
+}
+
+.oink-toggle:hover {
+  border-color: var(--oink-line-strong);
+}
+
+.oink-toggle__thumb {
+  position: absolute;
+  top: 3px;
+  bottom: 3px;
+  left: 3px;
+  width: calc(50% - 3px);
+  pointer-events: none;
+  content: '';
+  background-color: var(--oink-secondary-bg);
+  border: 1px solid var(--oink-border);
+  border-radius: 999px;
+  transition: transform 0.22s cubic-bezier(0.4, 0, 0.2, 1),
+    background-color 0.18s ease;
+}
+
+:root[data-oink-mode='dark'] .oink-toggle__thumb {
+  transform: translateX(100%);
+}
+
+.oink-toggle svg {
+  position: relative;
+  z-index: 1;
+  justify-self: center;
+  width: 14px;
+  height: 14px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+:root[data-oink-mode='light'] .oink-toggle .i-sun,
+:root[data-oink-mode='dark'] .oink-toggle .i-moon {
+  color: var(--oink-copper);
+}
+
+@media (max-width: 720px) {
+  .oink-toggle {
+    right: 16px;
+    bottom: 16px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .oink-toggle,
+  .oink-toggle__thumb,
+  body.oink,
+  .oink a {
+    transition: none;
+  }
+}
+
+/* ---------- 6. 打印：一律回亮色纸面 ---------- */
+
+@media print {
+  .oink-toggle {
+    display: none !important;
+  }
+
+  body.oink {
+    background: #ffffff !important;
+  }
+
+  .oink pre,
+  .oink figure,
+  .oink blockquote,
+  .oink-table {
+    page-break-inside: avoid;
+  }
+
+  .oink a {
+    color: var(--oink-link);
+    text-decoration: underline;
+  }
+}
+
+/* 打印用亮色令牌（覆盖上面的暗色定义） */
+@media print {
+/* Paper · print */
+:root[data-oink-mode][data-oink-preset="paper"],
+:root[data-oink-mode]:not([data-oink-preset]) {
+  color-scheme: light;
+
+  --oink-canvas: #ffffff;
+  --oink-ink: #21201c;
+  --oink-emphasis: #1a1916;
+  --oink-secondary: #56534c;
+  --oink-tertiary: #6b665d;
+  --oink-secondary-bg: #efede8;
+  --oink-tertiary-bg: #fbfaf8;
+  --oink-elev: #ffffff;
+  --oink-border: rgba(33, 32, 28, 0.12);
+  --oink-hairline: rgba(33, 32, 28, 0.11);
+  --oink-line-strong: rgba(33, 32, 28, 0.22);
+  --oink-rule-soft: rgba(33, 32, 28, 0.07);
+  --oink-link: #2b5f8c;
+  --oink-link-hover: #1d68a5;
+  --oink-code: #2b2925;
+  --oink-code-bg: rgba(33, 32, 28, 0.06);
+  --oink-code-strong: #1a1916;
+  --oink-code-header: #f3f1ec;
+  --oink-pre-bg: #ffffff;
+  --oink-code-selected: rgba(156, 85, 48, 0.12);
+  --oink-copper: #9c5530;
+  --oink-copper-dim: rgba(156, 85, 48, 0.5);
+  --oink-select: rgba(156, 85, 48, 0.18);
+  --oink-shadow-sm: 0 2px 10px rgba(33, 32, 28, 0.07);
+  --oink-shadow-md: 0 14px 38px rgba(33, 32, 28, 0.13);
+  --oink-mark-bg: rgba(156, 85, 48, 0.16);
+  --oink-scroll-thumb: rgba(33, 32, 28, 0.18);
+  --oink-scroll-hover: rgba(33, 32, 28, 0.3);
+  --oink-hover: rgba(33, 32, 28, 0.05);
+}
+
+/* Slate · print */
+:root[data-oink-mode][data-oink-preset="slate"] {
+  color-scheme: light;
+
+  --oink-canvas: #ffffff;
+  --oink-ink: #16222e;
+  --oink-emphasis: #0d161f;
+  --oink-secondary: #3d4e61;
+  --oink-tertiary: #586b80;
+  --oink-secondary-bg: #e9eef4;
+  --oink-tertiary-bg: #f6f9fc;
+  --oink-elev: #ffffff;
+  --oink-border: rgba(48, 74, 105, 0.14);
+  --oink-hairline: rgba(48, 74, 105, 0.12);
+  --oink-line-strong: rgba(48, 74, 105, 0.3);
+  --oink-rule-soft: rgba(48, 74, 105, 0.08);
+  --oink-link: #245f94;
+  --oink-link-hover: #1d6fc4;
+  --oink-code: #b02a37;
+  --oink-code-bg: rgba(22, 34, 46, 0.035);
+  --oink-code-strong: #8c1d2c;
+  --oink-code-header: #f6f9fc;
+  --oink-pre-bg: #ffffff;
+  --oink-code-selected: rgba(180, 118, 46, 0.12);
+  --oink-copper: #b4762e;
+  --oink-copper-dim: rgba(180, 118, 46, 0.6);
+  --oink-select: rgba(180, 118, 46, 0.18);
+  --oink-shadow-sm: 0 2px 10px rgba(23, 42, 66, 0.08);
+  --oink-shadow-md: 0 12px 34px rgba(23, 42, 66, 0.12);
+  --oink-mark-bg: rgba(180, 118, 46, 0.16);
+  --oink-scroll-thumb: rgba(22, 34, 46, 0.18);
+  --oink-scroll-hover: rgba(22, 34, 46, 0.3);
+  --oink-hover: rgba(22, 34, 46, 0.05);
+}
+
+/* Ink · print */
+:root[data-oink-mode][data-oink-preset="ink"] {
+  color-scheme: light;
+
+  --oink-canvas: #ffffff;
+  --oink-ink: #141414;
+  --oink-emphasis: #000000;
+  --oink-secondary: #474747;
+  --oink-tertiary: #636363;
+  --oink-secondary-bg: #f4f4f4;
+  --oink-tertiary-bg: #ffffff;
+  --oink-elev: #ffffff;
+  --oink-border: rgba(20, 20, 20, 0.24);
+  --oink-hairline: rgba(20, 20, 20, 0.24);
+  --oink-line-strong: rgba(20, 20, 20, 0.55);
+  --oink-rule-soft: rgba(20, 20, 20, 0.12);
+  --oink-link: #141414;
+  --oink-link-hover: #c8102e;
+  --oink-code: #141414;
+  --oink-code-bg: rgba(20, 20, 20, 0.05);
+  --oink-code-strong: #000000;
+  --oink-code-header: #f4f4f4;
+  --oink-pre-bg: #fafafa;
+  --oink-code-selected: rgba(200, 16, 46, 0.12);
+  --oink-copper: #c8102e;
+  --oink-copper-dim: rgba(200, 16, 46, 0.5);
+  --oink-select: rgba(200, 16, 46, 0.16);
+  --oink-shadow-sm: none;
+  --oink-shadow-md: none;
+  --oink-mark-bg: rgba(200, 16, 46, 0.14);
+  --oink-scroll-thumb: rgba(20, 20, 20, 0.2);
+  --oink-scroll-hover: rgba(20, 20, 20, 0.34);
+  --oink-hover: rgba(20, 20, 20, 0.05);
+}
+}
+</style>
+<!-- <<< OINK THEME:HEAD END >>> -->
+</head>
+<body class="oink">
+<main class="oink-wrap">
+
+  <!-- ===== 正文从这里开始 ===== -->
+<h1>「实时新闻滚动 / OSINT 实时流」改用腾讯 Hy 翻译浏览器插件：可行性评估</h1>
+<p>评估日期：2026-12-09　｜　评估对象：<code>dashboard/public/jarvis.html</code> 中两个滚动面板的标题/正文翻译链路　｜　状态：<strong>评估阶段，未实施</strong></p>
+<h2>一、结论先行</h2>
+<ol>
+<li><strong>按字面理解直接调用浏览器插件，不可行。</strong> 腾讯 Hy 翻译是 MV3 浏览器扩展，采用用户手势驱动（划词、右键菜单、侧边栏、整页翻译）；公开资料未提供可供网页调用的 JS API，也没有 <code>window.*</code> 桥接或 <code>postMessage</code> 协议说明。网页侧无法可靠地"调用插件翻译某 34 条文本"。</li>
+<li><strong>即使通过 UI 自动化触发插件，也不适合作为数据链路。</strong> 插件翻译的是 DOM 文本，会把译文写回页面节点；而本项目把译文作为<strong>数据字段</strong>（<code>headlineZh</code> / <code>textZh</code> / <code>titleZh</code>）保存，并通过 <code>translations</code> SSE 增量广播，前端"译/原"切换也依赖这些字段。DOM 替换会在下一次 SSE 重绘时丢失，并破坏徽章与状态显示。</li>
+<li><strong>若目标是"用 Hy 翻译引擎"，可行路径有三条</strong>，按推荐顺序：</li>
+</ol>
+<table>
+<thead>
+<tr>
+<th>优先级</th>
+<th>方案</th>
+<th>一句话判断</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>P0</td>
+<td>恢复本地 Hy-MT2-7B 服务</td>
+<td>零代码改动，风险最低；当前只是服务没启动</td>
+</tr>
+<tr>
+<td>P1</td>
+<td>改接腾讯云官方翻译 API</td>
+<td>架构最稳，合规清晰；需要 API Key 与费用</td>
+</tr>
+<tr>
+<td>P2</td>
+<td>服务端调用插件背后的非官方网页接口</td>
+<td>技术上可行、前端零改动；<strong>非官方接口，合规与稳定性风险需单独批准</strong></td>
+</tr>
+</tbody>
+</table>
+<p><strong>不建议</strong>页面→插件直连或 UI 自动化方案。</p>
+<h2>二、现状链路（纵轴）</h2>
+<table>
+<thead>
+<tr>
+<th>环节</th>
+<th>实现</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>触发</td>
+<td><code>server.mjs</code> 在每轮 sweep 广播后调用 <code>TranslationService.run()</code></td>
+<td>翻译不阻塞采集；旧轮次会被丢弃</td>
+</tr>
+<tr>
+<td>选条</td>
+<td><code>dashboard/visible.mjs</code></td>
+<td>新闻滚动取 <code>newsFeed</code> 前 20 条；OSINT 取 <code>tg.urgent + tg.topPosts</code> 按时间排序前 15 条；WHO 前 4 条。当前共 34 条</td>
+</tr>
+<tr>
+<td>引擎</td>
+<td><code>lib/translate/engine.mjs</code></td>
+<td>OpenAI-compatible 适配器，可接 mlx_lm / Ollama / LM Studio / 云端兼容端点</td>
+</tr>
+<tr>
+<td>缓存</td>
+<td><code>lib/translate/cache.mjs</code></td>
+<td>相同文本不重复翻译；当前缓存 33 条</td>
+</tr>
+<tr>
+<td>写入</td>
+<td><code>headlineZh</code> / <code>textZh</code> / <code>titleZh</code> / <code>translationStatus</code></td>
+<td>写在数据对象上，不是 DOM</td>
+</tr>
+<tr>
+<td>广播</td>
+<td><code>translations</code> SSE + <code>/api/data</code></td>
+<td>前端收到后重绘对应卡片</td>
+</tr>
+<tr>
+<td>前端</td>
+<td><code>jarvis.html</code> 的 <code>hasZh()</code> / <code>mtBadge()</code></td>
+<td>"译"徽章可切回原文；<code>fallback</code> 显示"原"</td>
+</tr>
+<tr>
+<td>当前状态</td>
+<td><code>translation.status = engine-unreachable</code></td>
+<td><code>TRANSLATION_BASE_URL=http://127.0.0.1:8082</code> 不可达；34 条全部 skipped，0 条中文</td>
+</tr>
+</tbody>
+</table>
+<p>关键事实：<strong>本地模型并非不可用，而是进程未启动</strong>。<code>.env</code> 已配置模型和地址，只需运行对应的 llama.cpp / mlx 服务即可恢复现有链路。</p>
+<h2>三、方案横评</h2>
+<table>
+<thead>
+<tr>
+<th>方案</th>
+<th>技术可行性</th>
+<th>改动面</th>
+<th>稳定性</th>
+<th>合规 / 隐私</th>
+<th>对现有 UI 影响</th>
+<th>结论</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A. 网页直接调用浏览器插件</td>
+<td>低：无公开 API，扩展与页面隔离，需用户手势</td>
+<td>需要插件方配合或自研桥接扩展</td>
+<td>低：插件升级即可能失效</td>
+<td>中</td>
+<td>破坏：DOM 译文会被 SSE 重绘覆盖，"译/原"徽章失效</td>
+<td>不推荐</td>
+</tr>
+<tr>
+<td>B. 服务端调用插件后端非官方接口</td>
+<td>高：已有逆向实现证明接口可用（<code>POST /api/v1/translate</code>，匿名设备令牌）</td>
+<td>仅替换 <code>engine.mjs</code> + 配置 + 测试</td>
+<td>中低：接口私有、可能变更/限流/封禁</td>
+<td><strong>高风险：非官方 Web API，未获腾讯授权</strong></td>
+<td>零：继续写入 <code>headlineZh</code> 等字段</td>
+<td>有条件推荐</td>
+</tr>
+<tr>
+<td>C. 腾讯云官方翻译 API</td>
+<td>高：官方接口、可批量、可 SLA</td>
+<td>替换 <code>engine.mjs</code> + 密钥配置</td>
+<td>高</td>
+<td>高：需确认服务条款与数据出境</td>
+<td>零</td>
+<td>推荐（若接受成本）</td>
+</tr>
+<tr>
+<td>D. 恢复本地 Hy-MT2-7B</td>
+<td>高：现有 adapter 直接可用</td>
+<td><strong>零代码</strong></td>
+<td>高：仅依赖本机进程</td>
+<td>高：文本不出机</td>
+<td>零</td>
+<td>最省事</td>
+</tr>
+</tbody>
+</table>
+<h2>四、关键约束与风险</h2>
+<h3>4.1 浏览器扩展不能当作服务调用</h3>
+<ul>
+<li>公开资料显示扩展权限包含 <code>scripting</code>、<code>sidePanel</code>、<code>contextMenus</code>、<code>storage</code>、<code>nativeMessaging</code> 等，功能由用户点击/划词触发；未发现供普通网页调用的 API 文档。</li>
+<li>MV3 内容脚本运行在隔离世界，页面与扩展通信必须双方约定 <code>postMessage</code>/自定义事件；腾讯插件未公开此协议。</li>
+<li>依赖扩展还意味着：仅 Chromium 系浏览器有效；Safari/Firefox、无扩展环境、静态导出、服务端接口全部失去译文。</li>
+</ul>
+<h3>4.2 数据结构与 UI 契约</h3>
+<p>本项目译文是<strong>数据</strong>，不是页面文本：</p>
+<ul>
+<li><code>visible.mjs</code> 用固定列表决定翻哪些条目；</li>
+<li><code>TranslationService</code> 把结果写回对象引用并通过 SSE 增量推送；</li>
+<li><code>hasZh()</code> 决定显示中文，<code>mtBadge()</code> 提供"译/原"切换；</li>
+<li><code>translation</code> 对象记录 <code>status / translated / skipped / cache</code> 等运行指标。</li>
+</ul>
+<p>插件整页翻译绕开上述契约，无法保留切换、缓存、增量更新与状态可观测性。</p>
+<h3>4.3 合规与稳定性（针对方案 B）</h3>
+<p>社区已有非官方实现直接调用插件后端，其 README 明确提示：</p>
+<ul>
+<li>调用的是"Chrome 扩展内部使用的同一网页接口"，<strong>不是官方开放 API</strong>；</li>
+<li>匿名登录/无需账号<strong>不等于</strong>授权自动化访问或批量调用；</li>
+<li>接口变更、限流、封禁、服务中断风险自负；</li>
+<li>原文会发送到腾讯混元翻译服务，需确认有权处理；OSINT 中含用户生成内容，需单独评估隐私与版权；</li>
+<li>商业用途或对外服务需另行取得授权。</li>
+</ul>
+<p>若采用 B，建议限定为<strong>本机、个人使用、仅公开新闻/OSINT 文本</strong>，并加入熔断与降级（失败即回落原文 + <code>fallback</code> 状态）。</p>
+<h3>4.4 性能与成本</h3>
+<ul>
+<li>当前 34 条、单条上限 400 字符；插件后端为单段文本接口，需逐条或按空行分段调用再合并，请求数约 34 条/轮。</li>
+<li>服务端方案可复用现有 cache、并发、预算与失败退避；整页插件方案无法做这些控制。</li>
+<li>官方 API 会产生调用费用；本地模型需要常驻进程与内存/算力。</li>
+</ul>
+<h2>五、实施影响估计</h2>
+<table>
+<thead>
+<tr>
+<th>方案</th>
+<th>主要改动文件</th>
+<th>测试</th>
+<th>版本号</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>B / C</td>
+<td><code>lib/translate/engine.mjs</code>（新增适配器）、<code>crucix.config.mjs</code>、<code>.env.example</code>、<code>test/translate*</code>、<code>docs/INSTALL-zh.md</code></td>
+<td>适配器单测 + 端到端翻译状态</td>
+<td>需要按约定递增</td>
+</tr>
+<tr>
+<td>D</td>
+<td>无代码改动；启动 llama.cpp/mlx 服务并确认 8082 可达</td>
+<td>检查 <code>translation.status</code> 与 <code>withZh</code> 计数</td>
+<td>不涉及</td>
+</tr>
+</tbody>
+</table>
+<p>前端 <code>jarvis.html</code>、<code>visible.mjs</code>、<code>service.mjs</code> 在 B/C/D 下均不需要改动，这是保留数据链路的最大好处。</p>
+<h2>六、建议决策顺序</h2>
+<ol>
+<li>先确认是否接受<strong>方案 D</strong>：启动现有本地 Hy-MT2-7B 服务，零风险恢复翻译。若目标是"尽快有中文"，这是最优解。</li>
+<li>若必须换引擎，再在 <strong>B（非官方插件后端）</strong> 与 <strong>C（官方 API）</strong> 之间选择：
+   - 接受非官方接口风险、只在本机个人使用 → 选 B；
+   - 要求稳定/合规、可接受 Key 与费用 → 选 C。</li>
+<li>无论选 B/C，均不建议改动前端渲染契约；只替换服务端翻译适配器。</li>
+</ol>
+<h2>七、补充评估：复用插件已下载的本地模型（2026-12-09）</h2>
+<p>用户补充：浏览器插件已下载本地模型，并要求<strong>不要启动 LM Studio 下载的其他模型</strong>。补充核查结论如下。</p>
+<ol>
+<li><strong>插件原生宿主不能被服务端直接调用。</strong> 本机存在 <code>com.tencent.hy_mt_browser_host</code>，其 <code>type</code> 为 <code>stdio</code>，只为扩展提供原生消息通道，不监听 TCP/HTTP。项目服务端无法像调用 OpenAI 兼容接口那样调用它。</li>
+<li><strong>但插件下载的 GGUF 可以直接复用。</strong> 发现模型文件：
+   <code>~/Library/Application Support/hy-mt-browser-host/models/mt3-llama-1.0.2.gguf</code>（Hy-MT3-1.8B Q4_K_M，约 1.35 GB）。用 <code>llama-server --port 8083 -ngl 99 -c 4096</code> 加载后，<code>/v1/models</code> 与 <code>/v1/chat/completions</code> 均正常；用本项目现有系统提示词实测，输出保持"序号. 译文"格式，未知人名保留拉丁写法，符合质量约束。</li>
+<li><strong>已按此结论完成配置切换（仅改 <code>.env</code>，无业务代码改动）。</strong> <code>TRANSLATION_BASE_URL</code> 改为 <code>http://127.0.0.1:8083</code>，<code>TRANSLATION_MODEL</code> 指向插件 GGUF；原先 8082 上的 Hy-MT2-7B 服务已停止。<strong>未启动 LM Studio 的任何模型。</strong></li>
+<li><strong>端到端验证结果：</strong> 新一轮翻译 <code>status=partial</code>，<code>translated=29</code>、<code>failed=5</code>（质量守卫拦截，显示原文"原"徽章）、<code>skipped=0</code>，总耗时约 189 秒。前端可见范围：新闻滚动 20/20 条已有中文，OSINT 8/13 条已有中文。缓存会在后续轮次减少重复翻译。</li>
+<li><strong>结论修正：</strong> 在不调用插件本身的前提下，<strong>复用其本地模型文件是可行且推荐的 P0 实现方式</strong>；比 7B 模型更小、更快，且是更新的 Hy-MT3 代际。仍需保留质量守卫与失败降级，不把被拦截的译文写进界面。</li>
+</ol>
+<blockquote>
+<p>本评估不修改任何业务代码。获批后按选定方案实施；本次 P0 仅调整 <code>.env</code> 配置与本地模型进程，并按项目约定记录变更。</p>
+</blockquote>
+<!-- ===== 正文结束 ===== -->
+
+</main>
+
+<!-- <<< OINK THEME:BODY >>> -->
+<script id="oink-theme-js">
+/* ============================================================================
+   Oink Theme Toggle  ·  v1.0
+   亮/暗切换：图标开关 + localStorage 记忆 + 跟随系统 + 打印回亮色。
+   依赖 assets/oink-theme.css；无框架、无外部请求。
+   用法：放在文档末尾（body 结束标签之前）即可。默认自动创建右下角开关；
+        如页面已有 <button class="oink-toggle">，则直接接管，不再新建。
+        <html data-oink-toggle="off"> 可关闭自动创建。
+   接口：window.OinkTheme.get() / set('dark'|'light') / toggle() / preset()
+   ========================================================================== */
+(function () {
+  'use strict';
+
+  var KEY = 'oink-mode';
+  var root = document.documentElement;
+  if (window.OinkTheme) return;
+
+  function stored() {
+    try {
+      return localStorage.getItem(KEY);
+    } catch (e) {
+      return null;
+    }
+  }
+
+  function systemMode() {
+    try {
+      return window.matchMedia('(prefers-color-scheme: dark)').matches
+        ? 'dark'
+        : 'light';
+    } catch (e) {
+      return 'light';
+    }
+  }
+
+  function current() {
+    var m = root.getAttribute('data-oink-mode');
+    if (m === 'dark' || m === 'light') return m;
+    return stored() === 'dark' || stored() === 'light' ? stored() : systemMode();
+  }
+
+  function preset() {
+    return root.getAttribute('data-oink-preset') || 'paper';
+  }
+
+  var SVG =
+    '<svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true">' +
+    '<circle cx="12" cy="12" r="4.2"></circle>' +
+    '<path d="M12 2.2v2.3M12 19.5v2.3M2.2 12h2.3M19.5 12h2.3M5.1 5.1l1.6 1.6M17.3 17.3l1.6 1.6M18.9 5.1l-1.6 1.6M6.7 17.3l-1.6 1.6"></path>' +
+    '</svg>' +
+    '<svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true">' +
+    '<path d="M20.4 14.6A8.6 8.6 0 0 1 9.4 3.6a8.6 8.6 0 1 0 11 11Z"></path>' +
+    '</svg>';
+
+  function paintThemeColor() {
+    var meta = document.querySelector('meta[name="theme-color"]');
+    if (!meta) return;
+    var v = getComputedStyle(root).getPropertyValue('--oink-canvas').trim();
+    if (v) meta.setAttribute('content', v);
+  }
+
+  function sync(btn, mode) {
+    if (!btn) return;
+    btn.setAttribute('aria-pressed', mode === 'dark' ? 'true' : 'false');
+    btn.setAttribute('aria-label', mode === 'dark' ? '切换到亮色模式' : '切换到暗色模式');
+    btn.setAttribute('title', mode === 'dark' ? '当前：暗色（点击切亮色）' : '当前：亮色（点击切暗色）');
+  }
+
+  function apply(mode, persist) {
+    root.setAttribute('data-oink-mode', mode);
+    root.style.colorScheme = mode;
+    if (persist) {
+      try {
+        localStorage.setItem(KEY, mode);
+      } catch (e) {}
+    }
+    document.querySelectorAll('.oink-toggle').forEach(function (b) {
+      sync(b, mode);
+    });
+    paintThemeColor();
+    document.dispatchEvent(
+      new CustomEvent('oink:change', {
+        detail: { mode: mode, preset: preset() }
+      })
+    );
+  }
+
+  function buildToggle() {
+    if (root.getAttribute('data-oink-toggle') === 'off') return null;
+    var existing = document.querySelector('.oink-toggle');
+    if (existing) return existing;
+    if (!document.body) return null;
+    var btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'oink-toggle';
+    btn.setAttribute('data-oink-toggle', '');
+    btn.innerHTML = '<span class="oink-toggle__thumb" aria-hidden="true"></span>' + SVG;
+    document.body.appendChild(btn);
+    return btn;
+  }
+
+  function bind(btn) {
+    if (!btn || btn.getAttribute('data-oink-bound') === '1') return;
+    btn.setAttribute('data-oink-bound', '1');
+    if (!btn.querySelector('.oink-toggle__thumb')) {
+      btn.insertAdjacentHTML('afterbegin', '<span class="oink-toggle__thumb" aria-hidden="true"></span>' + SVG);
+    }
+    btn.addEventListener('click', function (e) {
+      e.preventDefault();
+      apply(current() === 'dark' ? 'light' : 'dark', true);
+    });
+    sync(btn, current());
+  }
+
+  function init() {
+    // 无 data-oink-mode 时由系统偏好决定，并写回（不落盘）
+    var mode = current();
+    apply(mode, false);
+    var btn = buildToggle();
+    bind(btn);
+    sync(btn, mode);
+    if (window.matchMedia) {
+      var mq = window.matchMedia('(prefers-color-scheme: dark)');
+      var onChange = function (e) {
+        if (!stored()) apply(e.matches ? 'dark' : 'light', false);
+      };
+      if (mq.addEventListener) mq.addEventListener('change', onChange);
+      else if (mq.addListener) mq.addListener(onChange);
+    }
+  }
+
+  window.OinkTheme = {
+    get: current,
+    set: function (mode, persist) {
+      apply(mode === 'dark' ? 'dark' : 'light', persist !== false);
+    },
+    toggle: function () {
+      apply(current() === 'dark' ? 'light' : 'dark', true);
+    },
+    preset: preset
+  };
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', init);
+  } else {
+    init();
+  }
+})();
+</script>
+<!-- <<< OINK THEME:BODY END >>> -->
+</body>
+</html>

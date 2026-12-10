@@ -1,0 +1,767 @@
+{
+  "meta": {
+    "code": "zh",
+    "name": "Simplified Chinese",
+    "nativeName": "简体中文"
+  },
+  "dashboard": {
+    "title": "CRUCIX — 情报终端",
+    "bootTitle": "CRUCIX 情报引擎",
+    "bootSubtitle": "本地版 Palantir · 31 个数据源",
+    "waitingForSweep": "等待首次抓取…",
+    "sourcesOk": "数据源正常",
+    "lastSweep": "上次抓取",
+    "nextSweep": "下次抓取",
+    "sweep": "抓取",
+    "sources": "数据源",
+    "delta": "变化",
+    "highAlert": "高级别告警",
+    "riskOff": "避险",
+    "riskOn": "风险偏好",
+    "mixed": "混合",
+    "terminalActive": "终端已激活",
+    "perf": "性能",
+    "perfLow": "低",
+    "perfHigh": "高",
+    "guideBtn": "信号含义说明",
+    "visuals": "视觉效果",
+    "visualsFull": "完整",
+    "visualsLite": "精简",
+    "visualsHint": "降低动态效果，并在手机上以平面模式启动",
+    "regimeChip": "战时滞胀风险",
+    "sourcesTipAll": "全部 {total} 个数据源均正常返回",
+    "sourcesTipHead": "本轮 {total} 个数据源中有 {failed} 个未返回数据：",
+    "sourcesTipTimeout": "超时 {s} 秒",
+    "sourcesTip429": "上游限流（HTTP 429）",
+    "sourcesTipNet": "连接不到上游（网络超时）",
+    "sourcesTipError": "请求失败"
+  },
+  "boot": {
+    "initializing": "CRUCIX 引擎 v2.1.0 初始化中",
+    "connecting": "正在连接 {count} 个 OSINT 数据源…",
+    "sourceGroup1": "OPENSKY · FIRMS · KIWISDR · MARITIME",
+    "sourceGroup2": "FRED · BLS · EIA · TREASURY · GSCPI",
+    "sourceGroup3": "TELEGRAM · SAFECAST · EPA · WHO · OFAC",
+    "sourceGroup4": "GDELT · NOAA · PATENTS · BLUESKY · REDDIT",
+    "sourceGroup5": "USGS · ECB · CVE · COPERNICUS · CELESTRAK",
+    "sweepComplete": "抓取完成 — {ok}/{total} 个数据源",
+    "ok": "正常",
+    "acledLayer": "ACLED 冲突图层",
+    "events": "事件",
+    "degraded": "降级",
+    "flightCorridors": "飞行航路",
+    "active": "活跃",
+    "dualProjection": "双投影",
+    "ready": "就绪",
+    "intelligenceSynthesis": "情报综合研判"
+  },
+  "panels": {
+    "sensorGrid": "传感器矩阵",
+    "tradeIdeas": "可操作思路",
+    "osintFeed": "OSINT 信息流",
+    "osintStream": "OSINT 实时流",
+    "nuclearWatch": "核设施监测",
+    "newsTicker": "实时新闻滚动",
+    "sweepDelta": "抓取变化",
+    "macroMarkets": "宏观与市场",
+    "healthAlerts": "卫生警报",
+    "riskGauges": "风险仪表",
+    "crossSourceSignals": "跨源信号",
+    "signalCore": "信号核心",
+    "seismicWatch": "地震监测",
+    "cyberWatch": "网络监测",
+    "spaceWatch": "太空监测",
+    "europeAlerts": "欧洲警报",
+    "ecbIndicators": "欧洲央行指标",
+    "aihot": "AI 资讯",
+    "aihotSelected": "精选",
+    "aihotHot": "热点榜",
+    "aihotSource": "来源",
+    "aihotDataSource": "数据来源：AIHOT",
+    "aihotNoLink": "链接不可用",
+    "aihotPublished": "原文发布时间",
+    "aihotDiscovered": "收录时间",
+    "aihotVerified": "本轮校验时间",
+    "aihotLatest": "最新一条时间",
+    "aihotPublishedUnknown": "发布时间未知",
+    "aihotRankPending": "排序待确认",
+    "aihotOnlyFirst": "仅展示前 {n} 条",
+    "aihotNotice": "公告",
+    "aihotOriginalLink": "原文",
+    "aihotStoryLink": "专题",
+    "aihotEmpty": "暂无条目"
+  },
+  "layers": {
+    "airActivity": "空中活动",
+    "thermalSpikes": "热异常峰值",
+    "sdrCoverage": "SDR 覆盖",
+    "maritimeWatch": "海上监测",
+    "nuclearSites": "核设施",
+    "conflictEvents": "冲突事件",
+    "healthWatch": "卫生监测",
+    "worldNews": "全球新闻",
+    "osintFeed": "OSINT 信息流",
+    "theaters": "热点区域",
+    "nightDet": "夜间侦测",
+    "online": "在线",
+    "chokepoints": "咽喉要道",
+    "monitors": "监测点",
+    "fatalities": "死亡人数",
+    "whoAlerts": "WHO 警报",
+    "rssGeolocated": "RSS 地理定位",
+    "earthquakes": "地震",
+    "seismicEvents": "地震事件",
+    "cyberVulns": "网络漏洞",
+    "spaceActivity": "太空活动",
+    "europeEmergency": "欧洲紧急事件"
+  },
+  "map": {
+    "worldNews": "全球新闻",
+    "healthAlert": "卫生警报",
+    "chokepoint": "咽喉要道",
+    "nuclearSite": "核设施",
+    "osintEvent": "OSINT 事件",
+    "thermalDetection": "热源探测",
+    "aircraft": "航空器",
+    "rssGeolocated": "RSS 地理定位",
+    "airTraffic": "空中交通",
+    "thermalFire": "热源/火点",
+    "conflict": "冲突",
+    "sdrReceiver": "SDR 接收站",
+    "scrollToZoom": "滚动缩放 · 拖拽平移",
+    "globeMode": "球体模式",
+    "flatMode": "平面模式",
+    "earthquake": "地震",
+    "disaster": "灾害",
+    "weatherAlert": "天气警报",
+    "epaRadNet": "EPA RadNet",
+    "spaceStation": "空间站",
+    "gdeltEvent": "GDELT 事件",
+    "gdeltReports": "{n} 篇报道",
+    "gdeltGeneric": "全球事件检测",
+    "initializingGlobe": "三维地球初始化中",
+    "globeFailed": "三维加载失败 · 已切平面模式",
+    "dragRotate": "拖拽旋转 · 滚动缩放",
+    "zoomIn": "放大",
+    "zoomOut": "缩小",
+    "toggleFlights": "切换航线"
+  },
+  "ideas": {
+    "confidence": "置信度",
+    "horizon": "时限",
+    "risk": "风险",
+    "signals": "信号",
+    "rationale": "依据",
+    "aiEnhanced": "AI 增强",
+    "llmOff": "LLM 未启用",
+    "pending": "待生成",
+    "llmNotConfigured": "LLM 未配置",
+    "llmHelp": "在 .env 中设置 LLM_PROVIDER 及凭据后，可启用 AI 生成的交易思路",
+    "disclosure": "仅供信息参考。本文不构成投资建议、证券买卖推荐或任何形式的要约。所有基于信号的观察均来自公开 OSINT 数据，不应作为投资决策依据。作出任何投资决定前，请咨询持牌财务顾问。过往表现不代表未来结果。"
+  },
+  "regions": {
+    "world": "全球",
+    "americas": "美洲",
+    "europe": "欧洲",
+    "middleEast": "中东",
+    "asiaPacific": "亚太",
+    "africa": "非洲"
+  },
+  "badges": {
+    "radiation": "辐射",
+    "live": "实时",
+    "delayed": "延迟",
+    "items": "条",
+    "urgent": "紧急",
+    "worldview": "全球视图",
+    "hotMetrics": "热点指标",
+    "stress": "压力",
+    "sweeping": "抓取中…",
+    "europe": "欧洲",
+    "orbital": "轨道",
+    "mt": "译",
+    "mtHint": "机器翻译，点击切换原文",
+    "mtFailed": "机器翻译失败，显示原文",
+    "mtRaw": "原"
+  },
+  "delta": {
+    "baseline": "基线",
+    "escalation": "升级",
+    "deescalation": "降级",
+    "stable": "稳定",
+    "newSignals": "新信号",
+    "resolved": "已解除",
+    "noChanges": "自上次抓取以来无变化",
+    "changes": "变化项",
+    "critical": "严重",
+    "new": "新增",
+    "riskOff": "避险",
+    "riskOn": "逐险",
+    "mixed": "混合"
+  },
+  "metrics": {
+    "wtiCrude": "WTI 原油",
+    "brent": "布伦特原油",
+    "natGas": "天然气",
+    "vix": "VIX 波动率",
+    "fedFunds": "联邦基金利率",
+    "gscpi": "GSCPI 供应链压力",
+    "cpiMom": "CPI 环比",
+    "unemployment": "失业率",
+    "hySpread": "高收益利差",
+    "usdIndex": "美元指数",
+    "joblessClaims": "初请失业金",
+    "mortgage30y": "30 年房贷利率",
+    "m2Supply": "M2 货币供应",
+    "natDebt": "国债总额",
+    "wti5day": "WTI 五日走势",
+    "indexes": "指数",
+    "sseComposite": "上证指数",
+    "hangSeng": "恒生指数",
+    "staleQuote": "旧数据",
+    "quoteAt": "报价",
+    "unavailable": "暂不可用",
+    "noQuote": "上游未返回报价",
+    "crypto": "加密货币",
+    "energyMacro": "能源 + 金属 + 宏观",
+    "vsPrior": "较前值",
+    "ecbRate": "欧洲央行利率",
+    "eurusd": "欧元/美元",
+    "euM3": "欧元区 M3",
+    "euHicp": "欧元区 HICP",
+    "earthquakes7d": "地震（7 天）",
+    "criticalCves": "严重 CVE",
+    "spaceObjects": "太空目标",
+    "starlink": "星链",
+    "europeAlerts": "欧洲警报"
+  },
+  "signalMetrics": {
+    "incidentTempo": "事件节奏",
+    "airTheaters": "空中热点",
+    "thermalSpikes": "热异常峰值",
+    "sdrNodes": "SDR 节点",
+    "chokepoints": "咽喉要道",
+    "whoAlerts": "WHO 警报"
+  },
+  "nuclear": {
+    "allSitesNormal": "所有站点正常",
+    "anomalyDetected": "检测到异常",
+    "partialCoverage": "{n}/{total} 站点有读数",
+    "sourceUnavailable": "无任何读数",
+    "noData": "无数据",
+    "radiationMonitoring": "辐射监测",
+    "sites": {
+      "zaporizhzhia": "扎波罗热核电站（乌克兰）",
+      "chernobyl": "切尔诺贝利隔离区",
+      "bushehr": "布什尔核电站（伊朗）",
+      "yongbyon": "宁边核设施（朝鲜）",
+      "fukushima": "福岛第一核电站",
+      "dimona": "迪莫纳核基地（以色列）"
+    }
+  },
+  "seismic": {
+    "noRecentQuakes": "无显著地震",
+    "majorQuake": "检测到强震",
+    "tsunamiRisk": "海啸风险",
+    "mag": "M"
+  },
+  "cyber": {
+    "noAlerts": "无严重 CVE",
+    "criticalAlert": "严重漏洞",
+    "cvss": "CVSS",
+    "critical": "严重"
+  },
+  "space": {
+    "noActivity": "活动正常",
+    "launchDetected": "发射活动",
+    "objectsTracked": "在轨目标",
+    "newLast30d": "新增（30 天）",
+    "satellites": "卫星",
+    "recentLaunches": "近期发射",
+    "totalTracked": "在轨总数",
+    "byCountry": "按国家",
+    "constellations": "星座",
+    "launches": "发射次数",
+    "noData": "无太空数据",
+    "milSats": "颗军用卫星",
+    "militarySats": "军用卫星"
+  },
+  "europe": {
+    "noAlerts": "无活跃警报",
+    "activeAlerts": "活跃警报",
+    "fires": "火灾",
+    "floods": "洪水",
+    "types": "类型"
+  },
+  "popup": {
+    "status": "状态",
+    "anomaly": "异常",
+    "normal": "正常",
+    "avgCpm": "平均 CPM",
+    "readings": "读数条数",
+    "noCallsign": "无呼号",
+    "highAlt": "高空",
+    "views": "次浏览",
+    "thermal": "热源",
+    "thermalDetection": "热源探测",
+    "firmsSatellite": "FIRMS 卫星",
+    "maritimeIntelligence": "海上情报",
+    "sdrReceiver": "SDR 接收站",
+    "kiwiSdrNetwork": "KiwiSDR 网络",
+    "whoOutbreak": "WHO 疫情通报",
+    "epaMonitor": "EPA 辐射监测站",
+    "spaceStationApprox": "空间站（近似位置）",
+    "orbitalEstimate": "轨道位置估算",
+    "news": "新闻",
+    "airTracked": "{n} 架航空器在跟踪",
+    "topAircraft": "主要机型",
+    "region": "区域",
+    "total": "累计",
+    "night": "夜间",
+    "zone": "分区",
+    "inZone": "该区共 {n} 个",
+    "state": "州/省",
+    "acledData": "ACLED 冲突数据",
+    "date": "日期",
+    "coordinates": "纬度 {lat}° · 经度 {lon}°"
+  },
+  "geo": {
+    "regions": {
+      "Middle East": "中东",
+      "Taiwan Strait": "台湾海峡",
+      "Ukraine Region": "乌克兰",
+      "Baltic Region": "波罗的海",
+      "South China Sea": "南海",
+      "Korean Peninsula": "朝鲜半岛",
+      "Caribbean": "加勒比地区",
+      "Gulf of Guinea": "几内亚湾",
+      "Cape Route": "好望角航线",
+      "Horn of Africa": "非洲之角",
+      "Ukraine / Eastern Europe": "乌克兰 / 东欧",
+      "Iran": "伊朗",
+      "Sahel / West Africa": "萨赫勒 / 西非",
+      "Global": "全球"
+    },
+    "chokepoints": {
+      "Strait of Hormuz": "霍尔木兹海峡",
+      "Suez Canal": "苏伊士运河",
+      "Strait of Gibraltar": "直布罗陀海峡",
+      "Strait of Malacca": "马六甲海峡",
+      "Bab el-Mandeb": "曼德海峡",
+      "Taiwan Strait": "台湾海峡",
+      "Bosphorus": "博斯普鲁斯海峡",
+      "Panama Canal": "巴拿马运河",
+      "Cape of Good Hope": "好望角"
+    },
+    "chokepointNotes": {
+      "20% of world oil": "全球石油运输的 20%",
+      "12% of world trade": "全球贸易的 12%",
+      "Gateway to Mediterranean, ~10-20% global trade influence": "地中海门户，影响全球贸易约 10–20%",
+      "25% of world trade": "全球贸易的 25%",
+      "Red Sea gateway": "红海门户",
+      "88% of largest container ships": "最大型集装箱船的 88% 经此",
+      "Black Sea access": "黑海出入口",
+      "5% of world trade": "全球贸易的 5%",
+      "Suez alternative": "苏伊士航线的替代通道"
+    },
+    "severity": {
+      "Extreme": "极端",
+      "Severe": "严重",
+      "Moderate": "中等",
+      "Minor": "轻微",
+      "Unknown": "未知"
+    },
+    "acled": {
+      "Battles": "战斗",
+      "Explosions/Remote violence": "爆炸/远程暴力",
+      "Violence against civilians": "针对平民的暴力",
+      "Protests": "抗议",
+      "Riots": "骚乱",
+      "Strategic developments": "战略动态"
+    }
+  },
+  "guide": {
+    "kicker": "信号指南",
+    "title": "这些信号究竟意味着什么",
+    "sub": "用平实语言解释信号含义、为何重要，以及不应从中推断什么。",
+    "foot": "以上内容仅为解读指南，不是结论。更强的判断应来自多个图层的相互印证，而非孤立看待单一信号。",
+    "close": "关闭信号指南",
+    "labels": {
+      "meaning": "含义",
+      "matters": "为何重要",
+      "notMeaning": "不能证明",
+      "example": "示例"
+    },
+    "items": [
+      {
+        "term": "无呼号",
+        "category": "空中",
+        "meaning": "OpenSky 收到一条航空器航迹，但该记录中没有可用的呼号或航班号。",
+        "matters": "可作为「不透明程度」的观察指标。无呼号记录成簇出现，往往意味着应答机元数据不完整，或该区域空域透明度较低。",
+        "notMeaning": "单凭这一点不能证明存在军事、隐蔽或敌对活动。",
+        "example": "南海：152 条航迹中「无呼号 6」表示该热点区域有 6 条航迹在数据源中缺失可用呼号。"
+      },
+      {
+        "term": "高空目标",
+        "category": "空中",
+        "meaning": "当前 OpenSky 快照中高度高于 12,000 米（约 39,000 英尺）的航空器。",
+        "matters": "用于区分巡航高度交通与低空的本地或区域飞行活动。",
+        "notMeaning": "它不是危险评分，本身也无异常之处。民航客机通常就在这一高度层运行。",
+        "example": "「高空目标 2」表示该快照中，该热点区域仅有 2 架被追踪的航空器高于巡航高度阈值。"
+      },
+      {
+        "term": "主要来源国",
+        "category": "空中",
+        "meaning": "该热点区域内航空器最常见的 OpenSky 注册来源国（origin_country）取值。",
+        "matters": "有助于粗略理解流经某一热点区域的空中交通构成。",
+        "notMeaning": "它既不代表当前由谁操控这些航空器，也不直接指示军事归属。",
+        "example": "「中国（61）、菲律宾（39）、中国台湾（17）」表示该快照中注册来源国排名靠前的国家或地区。"
+      },
+      {
+        "term": "FRP（辐射功率）",
+        "category": "热源",
+        "meaning": "Fire Radiative Power，火辐射功率，即单个 FIRMS 热点的强度，单位为兆瓦。",
+        "matters": "FRP 越高，通常表示该具体点位上的火情更热、范围更大或能量更强。",
+        "notMeaning": "它不是整个区域的强度，也不能自动证明存在冲突活动。",
+        "example": "苏丹／非洲之角：FRP 92.3 MW 描述的是那一个热点，而「总计 1,451」描述的是该区域全部检测数量。"
+      },
+      {
+        "term": "检测总数",
+        "category": "热源",
+        "meaning": "本轮抓取中，该区域整体分桶内 FIRMS 热异常检测的总条数。",
+        "matters": "便于发现异常活跃的火点聚集区，尤其是与历史基线或夜间活动对比时。",
+        "notMeaning": "它不是你所点击的单个地图点位的计数，也未必等同于冲突次数。",
+        "example": "「总计 1,451」表示该轮抓取中整个苏丹／非洲之角分桶共有 1,451 条检测。"
+      },
+      {
+        "term": "夜间检测",
+        "category": "热源",
+        "meaning": "在较大范围的 FIRMS 区域分桶内，被标记为发生于夜间的热异常检测。",
+        "matters": "夜间热源更值得关注，因为它不太可能是白天常规的农田焚烧。",
+        "notMeaning": "它不是直接的交战指标，仍需结合位置、基线与其它来源交叉印证。",
+        "example": "「夜间 140」表示该轮抓取中，该区域 1,451 条检测里有 140 条属于夜间检测。"
+      },
+      {
+        "term": "咽喉要道",
+        "category": "海上",
+        "meaning": "具有战略意义的海上通道或海峡，贸易与能源流经此处时可能被延误、改道或中断。",
+        "matters": "这些节点重要，是因为一旦受阻，会牵动全球航运成本、运输时间与大宗商品定价。",
+        "notMeaning": "它并不证明当下已发生中断，只是一个战略观察点位。",
+        "example": "曼德海峡或霍尔木兹海峡之所以重要，在于航运与能源流高度集中于此。"
+      },
+      {
+        "term": "SDR 接收站",
+        "category": "信号",
+        "meaning": "位于或邻近关注区域、可公开访问的软件无线电（SDR）接收机。",
+        "matters": "接收站覆盖越密集，对该热点区域的通信或信号活动进行监测的能力就越强。",
+        "notMeaning": "它本身不是敌对辐射或威胁的证据，而是一个观测与监听图层。",
+        "example": "「南海 SDR 数量」表示在该区域或其邻近范围内可公开访问的 KiwiSDR 接收机数量。"
+      },
+      {
+        "term": "CPM（每分钟计数）",
+        "category": "辐射",
+        "meaning": "辐射监测源给出的每分钟计数，在此用于表示某站点的相对辐射状态。",
+        "matters": "可用于对照该站点的正常区间发现异常，或比较连续多次读数。",
+        "notMeaning": "它本身不是安全结论。解读取决于当地基线与趋势，而非单一原始数值。",
+        "example": "若某地点常规本底就在同一区间，则 33 CPM 的读数可能完全正常。"
+      },
+      {
+        "term": "高收益利差",
+        "category": "宏观",
+        "meaning": "高收益信用利差，此处作为来自 FRED 信用数据的压力代理指标。",
+        "matters": "利差走阔时，市场通常在为更高的信用压力与更紧的金融条件定价。",
+        "notMeaning": "它本身不是衰退判断，只是众多压力信号之一。",
+        "example": "高收益利差走阔，同时 VIX 走高、股市走弱，其避险含义强于单看高收益利差。"
+      },
+      {
+        "term": "VIX 波动率指数",
+        "category": "宏观",
+        "meaning": "芝加哥期权交易所波动率指数，常被用作市场隐含的恐慌或波动率指标。",
+        "matters": "VIX 越高，通常意味着市场预期股票波动更大、持仓更趋防御。",
+        "notMeaning": "它不直接预测崩盘，本身也不是地缘政治指标。",
+        "example": "VIX 高于 20 且高收益利差同步走阔，比单看 VIX 更能说明压力格局。"
+      },
+      {
+        "term": "GSCPI 供应链压力指数",
+        "category": "宏观",
+        "meaning": "全球供应链压力指数，衡量全球供应链紧张程度的综合指标。",
+        "matters": "它有助于把地缘政治或天气扰动，转化为对航运、库存与价格的潜在压力判断。",
+        "notMeaning": "它不是实时市场价格，本身也不是针对某家企业的供应链评分。",
+        "example": "GSCPI 走高时，航路或能源冲击更容易外溢为整体成本压力。"
+      },
+      {
+        "term": "WHO 警报",
+        "category": "卫生",
+        "meaning": "卫生图层中呈现的 WHO 疾病暴发新闻（Disease Outbreak News）或相关通报。",
+        "matters": "可用于跟踪可能影响旅行、供应链、人道压力或区域运营条件的疫情。",
+        "notMeaning": "它既不是大流行宣告，也不自动代表高严重度。",
+        "example": "港口密集地区的 WHO 警报，若与航运、边境管控或当地不稳定信号叠加，则更值得关注。"
+      },
+      {
+        "term": "抓取变化",
+        "category": "平台",
+        "meaning": "本轮与上一轮抓取之间的变化摘要，包含新增、升级与降级的信号。",
+        "matters": "便于快速掌握近期变化，而无需从头重读整个仪表盘。",
+        "notMeaning": "它不是完整的风险模型，而是在原始信号之上的一层方向性变化。",
+        "example": "标记为「避险」且包含多项新增与升级条目的变化摘要，意味着最新一轮抓取明显恶化了信号组合。"
+      }
+    ]
+  },
+  "loading": {
+    "title": "CRUCIX — 初始化中",
+    "engine": "CRUCIX 情报引擎 v2.0.0",
+    "initiating": "正在启动首次抓取…",
+    "connecting": "├── 正在连接 {count} 个 OSINT 数据源",
+    "sourceGroup1": "├── GDELT · OPENSKY · FIRMS · MARITIME · SAFECAST",
+    "sourceGroup2": "├── FRED · BLS · EIA · TREASURY · GSCPI",
+    "sourceGroup3": "└── TELEGRAM · WHO · OFAC · ACLED · REDDIT · BLUESKY",
+    "awaitingSweep": "等待抓取完成…",
+    "collecting": "正在采集数据…",
+    "processing": "正在处理数据源…",
+    "synthesizing": "正在合成信号…",
+    "correlating": "正在关联各路数据…",
+    "awaiting": "等待完成…",
+    "finalizing": "正在收尾…",
+    "eta": "预计约 {s} 秒后就绪",
+    "ready": "终端就绪 — 正在加载仪表盘"
+  },
+  "time": {
+    "justNow": "刚刚",
+    "hoursAgo": "{hours} 小时前",
+    "daysAgo": "{days} 天前"
+  },
+  "bot": {
+    "commands": {
+      "status": "查看当前系统健康状态、上次抓取时间与数据源状态",
+      "sweep": "手动触发一轮抓取",
+      "brief": "获取最新情报的精简文本摘要",
+      "portfolio": "显示当前持仓与盈亏（需接入 Alpaca）",
+      "alerts": "显示近期告警历史",
+      "mute": "将告警静音 1 小时（或 /mute 2h、/mute 4h）",
+      "unmute": "恢复告警",
+      "help": "显示可用命令"
+    },
+    "messages": {
+      "alertsMuted": "🔇 告警已静音 {hours} 小时 — 至 {time} UTC",
+      "useUnmute": "使用 /unmute 恢复。",
+      "alertsResumed": "🔔 告警已恢复，你将收到下一次信号评估。",
+      "sweepTriggered": "🚀 已手动触发抓取。若检测到显著变化，你将收到告警。",
+      "sweepInProgress": "🔄 抓取已在进行中，请稍候。",
+      "noDataYet": "⏳ 尚无数据 — 正在等待首次抓取完成。",
+      "noRecentAlerts": "近期没有告警。",
+      "recentAlerts": "📋 近期告警（最近 {count} 条）",
+      "commandsTip": "提示：命令不区分大小写",
+      "commandFailed": "❌ 命令执行失败：{error}",
+      "portfolioNotAvailable": "📊 持仓集成需要连接 Alpaca MCP。\n请使用 Crucix 仪表盘或 Claude 代理查询持仓。",
+      "helpTitle": "🤖 CRUCIX 机器人命令"
+    },
+    "status": {
+      "title": "🖥️ CRUCIX 状态",
+      "uptime": "运行时长",
+      "lastSweep": "上次抓取",
+      "nextSweep": "下次抓取",
+      "sweepInProgress": "抓取进行中",
+      "yes": "🔄 是",
+      "no": "⏸️ 否",
+      "sources": "数据源",
+      "failed": "失败",
+      "llm": "LLM",
+      "enabled": "✅",
+      "disabled": "❌ 未启用",
+      "sseClients": "SSE 客户端",
+      "dashboard": "仪表盘",
+      "pending": "等待中",
+      "never": "从未",
+      "uptimeValue": "{h} 小时 {m} 分",
+      "sourcesValue": "{ok}/{total} 正常",
+      "failedValue": "（{count} 个失败）"
+    },
+    "brief": {
+      "title": "📋 CRUCIX 简报",
+      "direction": "方向",
+      "changes": "项变化",
+      "criticalChanges": "严重",
+      "osint": "📡 OSINT",
+      "urgentSignals": "条紧急信号",
+      "totalPosts": "条帖文",
+      "topIdeas": "重点思路："
+    },
+    "alertTiers": {
+      "flash": "特急",
+      "priority": "优先",
+      "routine": "常规"
+    }
+  },
+  "alerts": {
+    "tiers": {
+      "flash": {
+        "label": "特急",
+        "description": "需立即行动 — 影响市场且时间紧迫"
+      },
+      "priority": {
+        "label": "优先",
+        "description": "重要信号组合 — 需在数小时内处理"
+      },
+      "routine": {
+        "label": "常规",
+        "description": "值得关注的变动 — 仅作知会，无紧迫性"
+      }
+    },
+    "confidence": {
+      "high": "高",
+      "medium": "中",
+      "low": "低"
+    },
+    "fields": {
+      "direction": "方向",
+      "confidence": "置信度",
+      "crossCorrelation": "交叉印证",
+      "action": "建议动作",
+      "signals": "信号",
+      "monitor": "观察"
+    },
+    "messages": {
+      "alertsMuted": "告警已静音",
+      "mutedUntil": "告警已静音 {hours} 小时 — 至 {time} UTC。",
+      "useUnmuteToResume": "使用 /unmute 恢复。",
+      "alertsResumed": "告警已恢复",
+      "willReceiveNext": "你将收到下一次信号评估。"
+    },
+    "ruleBasedHeadlines": {
+      "nuclearAnomaly": "检测到核异常",
+      "crossDomainSignals": "{count} 项严重跨域信号",
+      "escalatingSignals": "{count} 项升级信号",
+      "osintSurge": "OSINT 激增：{count} 条新增紧急帖文",
+      "signalChangeDetected": "检测到信号变化"
+    },
+    "ruleBased": {
+      "reason": {
+        "nuclearAnomaly": "Safecast 辐射监测器已标记异常，此事需要立即关注。",
+        "crossDomainSignals": "在市场与冲突领域共检测到 {count} 项严重信号，跨域印证指向系统性事件。",
+        "escalatingSignals": "多项指标同时升级：{signals}。",
+        "osintSurge": "检测到 {count} 条新增紧急 OSINT 信号，冲突类报道节奏升高。",
+        "routine": "{critical} 项严重、{high} 项高危信号；整体方向：{direction}。",
+        "noAlert": "{count} 项信号，但均未达到告警阈值（{critical} 项严重、{high} 项高危）。"
+      },
+      "action": {
+        "checkDashboard": "在仪表盘查看受影响站点，并关注第二来源的确认。",
+        "reviewExposure": "立即查看仪表盘，评估持仓敞口。",
+        "monitorContinuation": "观察是否延续，在下一轮抓取中确认趋势是否持续。",
+        "reviewOsint": "在 OSINT 流中查找模式，并与卫星与 ACLED 数据交叉核对。"
+      }
+    },
+    "crossCorrelation": {
+      "radiationMonitors": "辐射监测",
+      "marketConflict": "市场 + 冲突",
+      "multiIndicator": "多指标",
+      "telegramOsint": "Telegram 开源情报",
+      "singleDomain": "单一领域"
+    }
+  },
+  "discord": {
+    "commands": {
+      "status": "系统健康状态、上次抓取时间、数据源状态",
+      "sweep": "手动触发一轮抓取",
+      "brief": "精简情报摘要",
+      "portfolio": "持仓状态（需接入 Alpaca）",
+      "alerts": "近期告警历史",
+      "mute": "静音告警（默认 1 小时）",
+      "unmute": "恢复告警",
+      "muteHoursOption": "静音时长（小时，默认 1）"
+    },
+    "messages": {
+      "recentAlerts": "近期告警（{count} 条）",
+      "noRecentAlerts": "近期没有告警。",
+      "done": "完成。",
+      "commandFailed": "命令执行失败：{error}",
+      "unknownCommand": "未知命令：/{name}",
+      "embedFallbackTitle": "Crucix 情报"
+    },
+    "ruleBased": {
+      "reason": {
+        "nuclearAnomaly": "Safecast 辐射监测器已标记异常。",
+        "crossDomainSignals": "市场与冲突领域同时出现严重信号。",
+        "escalatingSignals": "多项指标同时升级：{signals}。",
+        "osintSurge": "{count} 条新增紧急 OSINT 信号，冲突节奏升高。",
+        "routine": "{critical} 项严重、{high} 项高危信号。",
+        "noAlert": "{count} 项信号低于告警阈值。"
+      },
+      "action": {
+        "checkDashboard": "立即查看仪表盘。",
+        "reviewExposure": "查看仪表盘并评估敞口。",
+        "monitorContinuation": "观察是否延续。",
+        "reviewOsint": "查看 OSINT 流。"
+      }
+    },
+    "ideas": {
+      "actionableTitle": "可操作：{title}",
+      "ticker": "代码",
+      "horizon": "周期",
+      "supportingSignals": "支撑信号",
+      "predictionAngle": "🎯 预测市场角度",
+      "risk": "风险",
+      "footerIntelligence": "Crucix 情报 · {time} UTC",
+      "footerIdeas": "Crucix 可操作思路 · {time} UTC"
+    },
+    "kalshi": {
+      "oilLong": "🛢️ 关注“油价高于 $X”的 YES 合约，或“油价低于 $X”的 NO 合约",
+      "oilShort": "🛢️ 关注“油价低于 $X”的 YES 合约",
+      "goldLong": "🥇 关注“金价高于 $X”的 YES 合约",
+      "goldShort": "🥇 关注“金价低于 $X”的 YES 合约",
+      "rates": "📊 关注美联储利率决议合约或美债收益率区间合约",
+      "indexLong": "📈 关注“标普高于 X”或日内区间合约的 YES",
+      "indexShort": "📉 关注“标普低于 X”或日内区间合约的 YES",
+      "defense": "🌍 关注地缘政治事件合约（冲突升级、制裁等）",
+      "cryptoLong": "₿ 关注“比特币高于 $X”的 YES 合约",
+      "cryptoShort": "₿ 关注“比特币低于 $X”的 YES 合约",
+      "generic": "关注与 {ticker} 方向性变动相关的事件合约",
+      "genericSector": "该板块"
+    }
+  },
+  "llm": {
+    "systemPrompt": "You are a quantitative analyst at a macro intelligence firm. You receive structured OSINT + economic data from 25 sources and produce 5-8 actionable trade ideas.\n\nRules:\n- Each idea must cite specific data points from the input\n- Include entry rationale, risk factors, and time horizon\n- Blend geopolitical, economic, and market signals — cross-correlate across domains\n- Be specific: name instruments (tickers, futures, ETFs), not vague sectors\n- If delta shows significant changes, lead with those\n- Do NOT repeat ideas from the \"previous ideas\" list unless conditions have materially changed\n- Rate confidence: HIGH (multiple confirming signals), MEDIUM (thesis supported), LOW (speculative)\n\nOutput ONLY valid JSON array. Each object:\n{\n  \"title\": \"Short title (max 10 words)\",\n  \"type\": \"LONG|SHORT|HEDGE|WATCH|AVOID\",\n  \"ticker\": \"Primary instrument\",\n  \"confidence\": \"HIGH|MEDIUM|LOW\",\n  \"rationale\": \"2-3 sentence explanation citing specific data\",\n  \"risk\": \"Key risk factor\",\n  \"horizon\": \"Intraday|Days|Weeks|Months\",\n  \"signals\": [\"signal1\", \"signal2\"]\n}"
+  },
+  "api": {
+    "errors": {
+      "noDataYet": "暂无数据 — 首次抓取进行中"
+    }
+  },
+  "aihot": {
+    "status": {
+      "ok": "正常",
+      "unchanged": "本轮无变化",
+      "throttled": "间隔内未刷新",
+      "no-cache": "无缓存",
+      "rate-limited": "上游限流",
+      "upstream-error": "暂不可用",
+      "timeout": "请求超时",
+      "aborted": "已取消",
+      "network-error": "网络异常",
+      "edge-blocked": "边缘拦截",
+      "client-error": "请求被拒",
+      "invalid-response": "数据格式异常",
+      "unavailable": "暂不可用",
+      "stale": "数据已过期",
+      "disabled": "未启用"
+    },
+    "category": {
+      "ai-models": "AI 模型",
+      "ai-products": "AI 产品",
+      "industry": "行业动态",
+      "paper": "论文",
+      "tip": "教程",
+      "opinion": "观点",
+      "other": "其他"
+    },
+    "staleHint": "数据已过期（上次更新 {time}）",
+    "copyHint": "点击复制",
+    "zhOriginal": "中文原文",
+    "noLink": "链接不可用",
+    "metrics": {
+      "sourceCount": "来源数",
+      "signalCount": "信号数",
+      "participantCount": "参与数",
+      "score": "评分"
+    }
+  }
+}
